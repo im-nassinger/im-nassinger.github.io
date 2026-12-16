@@ -43,6 +43,10 @@
                 "displayName": "Assignment: Web Technologies",
                 "description": "A simple website that explains some web technologies, such as HTML, CSS, JS, and HTTP."
             },
+            "svg2hw": {
+                "displayName": "svg2hw",
+                "description": "Converts SVG files into Happy Wheels level art, with real Bézier curves, ready to paste into the level editor."
+            },
             "2d-raycaster": {
                 "displayName": "2D Raycaster",
                 "description": "An implementation of a 2D raycaster in the style of DOOM / Wolfenstein 3D."
