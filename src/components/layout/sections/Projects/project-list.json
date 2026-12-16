@@ -38,6 +38,15 @@
         "activity": true
     },
     {
+        "projectName": "svg2hw",
+        "technologies": [
+            "react",
+            "ts",
+            "css"
+        ],
+        "url": "https://nassinger.com/projects/svg2hw/"
+    },
+    {
         "projectName": "2d-raycaster",
         "technologies": [
             "html",

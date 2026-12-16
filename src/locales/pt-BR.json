@@ -43,6 +43,10 @@
                 "displayName": "Atividade: tecnologias web",
                 "description": "Um site simples que explica algumas tecnologias web, como HTML, CSS, JS. Feita como atividade de fundamentos web."
             },
+            "svg2hw": {
+                "displayName": "svg2hw",
+                "description": "Converte arquivos SVG em arte para fases do Happy Wheels, com curvas Bézier reais, pronta para colar no editor de fases."
+            },
             "2d-raycaster": {
                 "displayName": "Raycaster 2D",
                 "description": "Uma implementação de um raycaster 2D estilo DOOM / Wolfenstein 3D."
