@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I love / 2 Spines</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.groups{display:flex;flex-direction:column;gap:30px;margin-top:40px}
+.lab{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.strip{display:flex;gap:6px;height:clamp(190px,52vw,300px)}
+.sp{position:relative;flex:1 1 0;min-width:0;border-radius:14px;overflow:hidden;background:var(--bg2);cursor:pointer;transition:flex-grow .7s cubic-bezier(.34,1.4,.64,1)}
+.sp.on{flex-grow:4.2}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .5s, scale .7s cubic-bezier(.34,1.4,.64,1);filter:saturate(.35) brightness(.45);scale:1.15}
+.sp.on img{filter:none;scale:1}
+.sp .v{position:absolute;left:50%;bottom:12px;writing-mode:vertical-rl;rotate:180deg;translate:-50% 0;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);transition:opacity .3s}
+.sp.on .v{opacity:0}
+.sp .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 13px;background:linear-gradient(transparent,rgba(12,10,15,.92));opacity:0;translate:0 10px;transition:opacity .4s .15s, translate .6s .15s cubic-bezier(.34,1.56,.64,1)}
+.sp.on .cap{opacity:1;translate:0 0}
+.cap b{display:block;font-weight:800;font-size:clamp(18px,4.8vw,26px);line-height:1.05;letter-spacing:-.02em;color:var(--c)}
+.cap i{display:block;margin-top:6px;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (min-width:900px){.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.strip{height:320px}}
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Tap a spine to open it.</p>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+
+<script src="common.js"></script>
+<script>
+const G = document.getElementById('groups');
+G.innerHTML = LOVES.map(g => `<div style="--c:${g.color}"><p class="lab">${g.label}</p><div class="strip">${g.items.map((x, i) =>
+  `<div class="sp${i === 0 ? ' on' : ''}"><img src="${x.src}" alt="" draggable="false"><span class="v">${x.n}</span><div class="cap"><b>${x.n}</b><i>${x.t}</i></div></div>`).join('')}</div></div>`).join('');
+const open = sp => { const s = sp.parentElement; s.querySelector('.on')?.classList.remove('on'); sp.classList.add('on'); s.dataset.touched = 1; };
+G.addEventListener('click', e => { const sp = e.target.closest('.sp'); if (sp) open(sp); });
+if (matchMedia('(hover:hover)').matches) G.addEventListener('pointerover', e => { const sp = e.target.closest('.sp'); if (sp && !sp.classList.contains('on')) open(sp); });
+// until someone touches a strip, it slowly flips through on its own
+let tick = 0;
+setInterval(() => {
+  const strips = [...document.querySelectorAll('.strip')].filter(s => !s.dataset.touched);
+  const s = strips[tick++ % Math.max(1, strips.length)]; if (!s) return;
+  const a = [...s.children], i = a.findIndex(c => c.classList.contains('on'));
+  a[i].classList.remove('on'); a[(i + 1) % a.length].classList.add('on');
+}, 1400);
+</script>
+</body>
+</html>

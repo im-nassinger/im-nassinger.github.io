@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gabriel Nassinger - Fun Mode EP</title>
+<style>
+:root{
+  --bg:#0c0918;--bg2:#151027;--ink:#f3eeff;--dim:#9a90b8;--mute:#5d5478;
+  --pink:#ff5fa2;--cyan:#5ff0ff;--lilac:#b48cff;--peach:#ffb86b;
+  --grad:linear-gradient(90deg,var(--pink),var(--lilac) 50%,var(--cyan));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;padding-bottom:96px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+.pro{position:fixed;top:14px;right:14px;z-index:20;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--dim);background:rgba(21,16,39,.9);padding:8px 14px;border-radius:99px;transition:color .2s}
+.pro:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:64px 0 28px}
+.cover{position:relative;width:100%;max-width:440px;aspect-ratio:1;border-radius:6px;overflow:hidden;transition:transform .12s ease-out}
+.cover.kick{transform:scale(1.012)}
+.cover svg{display:block;width:100%;height:100%}
+.genre{margin-top:26px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--cyan)}
+h1{font-size:clamp(34px,10vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+h1 span{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{margin-top:14px;color:var(--dim);font-size:15px}
+.meta b{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.play{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;color:#160d22;background:var(--grad);padding:14px 26px;border-radius:99px;letter-spacing:.01em}
+.play:active{transform:scale(.97)}
+.hint{font-size:13px;color:var(--mute)}
+
+/* tracklist */
+.tl-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute);margin:46px 0 6px;text-transform:uppercase}
+.track{padding:34px 0 10px}
+.row{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:6px}
+.num{font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.title{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.title small{font-size:14px;font-weight:500;color:var(--dim);letter-spacing:0;margin-left:6px}
+.dur{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.track.on .num{color:var(--pink)}
+.wave{position:relative;height:42px;margin:14px 0 22px 40px}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+.wave .off rect{fill:rgba(243,238,255,.12)}
+.wave .lit{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.body{padding-left:40px;color:#d9d1ef;font-size:16px}
+.body p+p{margin-top:12px}
+.body .soft{color:var(--dim)}
+
+/* credits */
+.credits{display:grid;gap:22px}
+.credits h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:15px;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--bg2)}
+.chip.hot{background:linear-gradient(90deg,rgba(255,95,162,.22),rgba(95,240,255,.16))}
+
+/* sub list rows */
+.list{display:grid;gap:2px}
+.item{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:14px 14px 14px 0;border-radius:8px}
+.item .i{font-size:12px;color:var(--mute);font-weight:700;padding-left:12px;font-variant-numeric:tabular-nums}
+.item .n{font-weight:700;font-size:16px;line-height:1.25}
+.item .d{display:block;font-size:13px;color:var(--dim);font-weight:500;margin-top:3px}
+.item:nth-child(odd){background:rgba(21,16,39,.6)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--bg2);color:var(--dim);white-space:nowrap}
+.tag.live{background:var(--pink);color:#1a0a18}
+.links{display:flex;gap:6px}
+.links a{font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;background:var(--bg2);transition:background .2s,color .2s}
+.links a:first-child{color:var(--cyan)}
+.links a:hover{background:#231b3e}
+.private{color:var(--peach)}
+.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--pink);font-weight:700}
+
+/* sand */
+.sandbox{margin:22px 0 6px 40px;position:relative}
+#sand{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;background:#100b20;touch-action:none;cursor:crosshair}
+.sandcap{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+
+/* outro */
+.big{display:block;font-size:clamp(26px,8vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;padding:6px 0;transition:color .2s}
+.big:hover{color:var(--cyan)}
+.big span{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.foot{margin:60px 0 20px;font-size:12px;color:var(--mute)}
+
+/* player bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#120d22;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .prog{position:absolute;left:0;top:0;height:3px;width:var(--g,0%);background:var(--grad)}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.mini{width:42px;height:42px;border-radius:4px;overflow:hidden;flex:none}
+.mini svg{width:100%;height:100%;display:block}
+.np{flex:1;min-width:0}
+.np small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.np b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{appearance:none;border:0;font:inherit;font-weight:800;font-size:13px;cursor:pointer;padding:10px 18px;border-radius:99px;background:var(--bg2);color:var(--ink)}
+.bar button.playing{background:var(--grad);color:#160d22}
+
+@media (min-width:760px){
+  .hero{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:end;padding-top:90px}
+  .genre{margin-top:0}
+}
+</style>
+</head>
+<body>
+
+<a class="pro" href="#professional">Professional mode</a>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="cover" id="cover">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b0f33"/><stop offset=".55" stop-color="#4a1a5c"/><stop offset="1" stop-color="#ff5fa2"/>
+          </linearGradient>
+          <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffb86b"/>
+          </linearGradient>
+          <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b48cff"/><stop offset="1" stop-color="#5ff0ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#sky)"/>
+        <g opacity=".22" fill="#fff">
+          <rect x="40" y="60" width="320" height="2"/><rect x="40" y="80" width="260" height="2"/><rect x="40" y="100" width="200" height="2"/>
+        </g>
+        <path d="M0 250 C60 200 110 300 180 245 S300 190 400 240 V400 H0Z" fill="url(#w2)" opacity=".9"/>
+        <path d="M0 290 C70 250 130 330 210 285 S330 250 400 280 V400 H0Z" fill="url(#w1)"/>
+        <path d="M0 330 C80 300 150 370 240 330 S340 310 400 330 V400 H0Z" fill="#160d22"/>
+        <text x="40" y="168" font-family="Inter,Segoe UI,system-ui,sans-serif" font-weight="800" font-size="74" fill="#f3eeff" letter-spacing="-4">GN</text>
+        <text x="40" y="372" font-family="Inter,Segoe UI,system-ui,sans-serif" font-weight="700" font-size="13" fill="#9a90b8" letter-spacing="3">FUN MODE EP</text>
+        <text x="360" y="372" text-anchor="end" font-family="Inter,Segoe UI,system-ui,sans-serif" font-weight="700" font-size="13" fill="#9a90b8" letter-spacing="3">2016</text>
+      </svg>
+    </div>
+    <div>
+      <div class="genre">[Future Bass]</div>
+      <h1>Gabriel Nassinger <span>Fun Mode EP</span></h1>
+      <p class="meta"><b>Front-end developer.</b> React, TypeScript, Node, Deno. Six tracks, no skips.</p>
+      <div class="actions">
+        <button class="play" id="playBig">Play the loop</button>
+        <span class="hint">Real synth, made in the browser. Volume down a bit.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tl-head"><span>Tracklist</span><span>Time</span></div>
+
+  <section class="track" data-name="Intro">
+    <div class="row"><span class="num">01</span><span class="title">Intro</span><span class="dur">1:24</span></div>
+    <div class="wave" data-seed="intro"></div>
+    <div class="body">
+      <p>Hi, I'm Gabriel. I build front-ends with React and TypeScript, and the Node or Deno side when a project needs it.</p>
+      <p class="soft">This is the fun version of my site. It's laid out like a 2016 future bass release, because that's roughly where my head still lives.</p>
+    </div>
+  </section>
+
+  <section class="track" data-name="Samples Used">
+    <div class="row"><span class="num">02</span><span class="title">Samples Used <small>things I love</small></span><span class="dur">3:16</span></div>
+    <div class="wave" data-seed="samples"></div>
+    <div class="body credits">
+      <div><h3>Played</h3><div class="chips"><span class="chip hot">Inside</span><span class="chip hot">Teardown</span></div></div>
+      <div><h3>On repeat</h3><div class="chips"><span class="chip">Flume</span><span class="chip">Droeloe</span><span class="chip">Roy Knox</span><span class="chip">RomancePlanet</span><span class="chip hot">Classic NCS, the 2016 future bass era</span></div></div>
+      <div><h3>Watched</h3><div class="chips"><span class="chip">Adventure Time</span><span class="chip">Rick and Morty</span><span class="chip">Ready Player One</span></div></div>
+      <p class="soft">Mastered in 2016. Emotionally, at least.</p>
+    </div>
+  </section>
+
+  <section class="track" data-name="Lab Bootlegs">
+    <div class="row"><span class="num">03</span><span class="title">Lab Bootlegs <small>from scratch, TypeScript</small></span><span class="dur">5:02</span></div>
+    <div class="wave" data-seed="lab"></div>
+    <div class="body">
+      <p class="soft">Small experiments where I write the engine myself instead of installing one.</p>
+    </div>
+    <div class="sandbox">
+      <canvas id="sand" width="96" height="72" aria-label="Falling sand experiment, drag to pour"></canvas>
+      <div class="sandcap"><span>Falling sand, running live. Drag to pour.</span><span id="beatnote">Grains drop on the kick</span></div>
+    </div>
+    <div class="body" style="margin-top:18px">
+      <div class="list">
+        <div class="item"><span class="i">A</span><span class="n">Verlet physics<span class="d">Cloth, ropes, ragdolls</span></span><span class="tag">Bootleg</span></div>
+        <div class="item"><span class="i">B</span><span class="n">Cellular automata<span class="d">Game of Life, falling sand</span></span><span class="tag live">Live above</span></div>
+        <div class="item"><span class="i">C</span><span class="n">Raycaster<span class="d">First-person dungeon</span></span><span class="tag">Bootleg</span></div>
+        <div class="item"><span class="i">D</span><span class="n">Wave function collapse<span class="d">Dungeon maps</span></span><span class="tag">Bootleg</span></div>
+        <div class="item"><span class="i">E</span><span class="n">Simple 3D renderer<span class="d">Built up from triangles</span></span><span class="tag">Bootleg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track" data-name="Released">
+    <div class="row"><span class="num">04</span><span class="title">Released <small>projects</small></span><span class="dur">4:08</span></div>
+    <div class="wave" data-seed="released"></div>
+    <div class="body">
+      <div class="list">
+        <div class="item"><span class="i">1</span><span class="n">svg2hw<span class="d">React, TS</span></span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></div>
+        <div class="item"><span class="i">2</span><span class="n">2d-raycaster<span class="d">TS</span></span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></div>
+        <div class="item"><span class="i">3</span><span class="n">editable-console<span class="d">TS, Deno</span></span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></div>
+        <div class="item"><span class="i">4</span><span class="n">pix-client<span class="d">TS, Node</span></span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track" data-name="ID - ID">
+    <div class="row"><span class="num">05</span><span class="title">ID - ID <small>unreleased client work</small></span><span class="dur">?:??</span></div>
+    <div class="wave" data-seed="unreleased"></div>
+    <div class="body">
+      <p class="soft" style="margin-bottom:14px">Like those tracks DJs play that never come out. They exist, they're real, I just can't share them.</p>
+      <div class="list">
+        <div class="item"><span class="i id">ID</span><span class="n">Crane and hoist company<span class="d">Internal app</span></span><span class="tag private">Private</span></div>
+        <div class="item"><span class="i id">ID</span><span class="n">Elevator company<span class="d">Reports and client management</span></span><span class="tag private">Private</span></div>
+        <div class="item"><span class="i id">ID</span><span class="n">Hardware company<span class="d">Device and firmware version management</span></span><span class="tag private">Private</span></div>
+        <div class="item"><span class="i id">ID</span><span class="n">Draft beer dispenser rentals<span class="d">Client website</span></span><span class="tag private">Private</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track" data-name="Outro">
+    <div class="row"><span class="num">06</span><span class="title">Outro <small>say hi</small></span><span class="dur">0:52</span></div>
+    <div class="wave" data-seed="outro"></div>
+    <div class="body">
+      <a class="big" href="https://github.com/im-nassinger" target="_blank" rel="noopener"><span>GitHub</span>github.com/im-nassinger</a>
+      <a class="big" href="mailto:hello@example.com"><span>Email</span>Send me an email</a>
+    </div>
+  </section>
+
+  <p class="foot">Gabriel Nassinger. Written, produced and coded by hand.</p>
+</main>
+
+<div class="bar" id="bar">
+  <div class="prog"></div>
+  <div class="in">
+    <div class="mini"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="url(#sky)"/><path d="M0 250 C60 200 110 300 180 245 S300 190 400 240 V400 H0Z" fill="url(#w2)"/><path d="M0 290 C70 250 130 330 210 285 S330 250 400 280 V400 H0Z" fill="url(#w1)"/><path d="M0 330 C80 300 150 370 240 330 S340 310 400 330 V400 H0Z" fill="#160d22"/></svg></div>
+    <div class="np"><small id="npNum">Now playing</small><b id="npName">Gabriel Nassinger - Fun Mode EP</b></div>
+    <button id="playMini">Play</button>
+  </div>
+</div>
+
+<script>
+(()=>{
+// ---------- waveforms ----------
+function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1e6)/1e6}}
+const N=72;
+document.querySelectorAll('.wave').forEach(w=>{
+  const r=rng(w.dataset.seed);let bars='';
+  for(let i=0;i<N;i++){
+    const t=i/N;
+    // build-up, drop, breakdown: the shape of a future bass track
+    const env=t<.35?.25+t*1.4:t<.7?.95:t<.8?.35:.75;
+    const h=Math.max(.08,Math.min(1,env*(.55+r()*.45)))*40;
+    bars+=`<rect x="${i*10}" y="${21-h/2}" width="6" height="${h}" rx="3"/>`;
+  }
+  const g=`grad-${w.dataset.seed}`;
+  w.innerHTML=`<svg class="off" viewBox="0 0 ${N*10} 42" preserveAspectRatio="none">${bars}</svg>`+
+  `<svg class="lit" viewBox="0 0 ${N*10} 42" preserveAspectRatio="none"><defs><linearGradient id="${g}"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".5" stop-color="#b48cff"/><stop offset="1" stop-color="#5ff0ff"/></linearGradient></defs><g fill="url(#${g})">${bars}</g></svg>`;
+});
+
+// ---------- scroll = playhead ----------
+const tracks=[...document.querySelectorAll('.track')];
+const bar=document.getElementById('bar');
+const npNum=document.getElementById('npNum'),npName=document.getElementById('npName');
+let cur=-1,ticking=false;
+function onScroll(){
+  ticking=false;
+  const mid=innerHeight*.55;let idx=-1;
+  tracks.forEach((t,i)=>{
+    const r=t.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+    t.querySelector('.wave').style.setProperty('--p',(p*100).toFixed(1)+'%');
+    if(r.top<mid)idx=i;
+  });
+  if(idx!==cur){
+    tracks.forEach((t,i)=>t.classList.toggle('on',i===idx));
+    cur=idx;
+    if(idx<0){npNum.textContent='Now playing';npName.textContent='Gabriel Nassinger - Fun Mode EP'}
+    else{npNum.textContent='Track 0'+(idx+1)+' of 06';npName.textContent=tracks[idx].dataset.name}
+  }
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.setProperty('--g',(max>0?scrollY/max*100:0).toFixed(1)+'%');
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+// ---------- falling sand ----------
+const cv=document.getElementById('sand'),cx=cv.getContext('2d');
+const W=96,H=72,grid=new Uint8Array(W*H);
+const img=cx.createImageData(W,H),px=new Uint32Array(img.data.buffer);
+const hex=['#ff5fa2','#ff7fb5','#b48cff','#c9a8ff','#5ff0ff','#9cf6ff','#ffb86b','#ffcf99'];
+const pal=[0xff200b10].concat(hex.map(h=>{const n=parseInt(h.slice(1),16);return(0xff<<24)|((n&255)<<16)|(n&0xff00)|(n>>16)}));
+const bgc=(0xff<<24)|(0x20<<16)|(0x0b<<8)|0x10;pal[0]=bgc;
+let hueStep=0,count=0,draining=false,visible=false;
+function pour(x,y,rad,amt){
+  const base=1+((hueStep>>4)%4)*2;
+  for(let k=0;k<amt;k++){
+    const a=Math.random()*6.283,d=Math.random()*rad;
+    const gx=Math.round(x+Math.cos(a)*d),gy=Math.round(y+Math.sin(a)*d);
+    if(gx>=0&&gx<W&&gy>=0&&gy<H&&!grid[gy*W+gx]){grid[gy*W+gx]=base+(Math.random()<.5?0:1);count++}
+  }
+  hueStep++;
+}
+function step(){
+  if(draining){
+    for(let x=0;x<W;x++){if(grid[(H-1)*W+x]){grid[(H-1)*W+x]=0;count--}}
+    if(count<W*H*.03)draining=false;
+  }
+  for(let y=H-2;y>=0;y--){
+    const ltr=Math.random()<.5;
+    for(let j=0;j<W;j++){
+      const x=ltr?j:W-1-j,i=y*W+x,c=grid[i];if(!c)continue;
+      const b=i+W;
+      if(!grid[b]){grid[b]=c;grid[i]=0;continue}
+      const dir=Math.random()<.5?-1:1;
+      const x1=x+dir,x2=x-dir;
+      if(x1>=0&&x1<W&&!grid[b+dir]){grid[b+dir]=c;grid[i]=0}
+      else if(x2>=0&&x2<W&&!grid[b-dir]){grid[b-dir]=c;grid[i]=0}
+    }
+  }
+  if(count>W*H*.5)draining=true;
+}
+function draw(){for(let i=0;i<grid.length;i++)px[i]=pal[grid[i]];cx.putImageData(img,0,0)}
+let pointer=null,idle=0;
+function gp(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pointer=gp(e)});
+cv.addEventListener('pointermove',e=>{if(pointer)pointer=gp(e)});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>pointer=null));
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'100px'}).observe(cv);
+let last=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!visible||t-last<30)return;last=t;
+  if(pointer){pour(pointer.x,pointer.y,3,10);idle=0}
+  else if(++idle>60&&!playing&&idle%3===0)pour(W/2+Math.sin(t/900)*W*.3,4,2,4);
+  step();draw();
+}
+draw();requestAnimationFrame(loop);
+
+// ---------- the synth: a tiny future bass loop ----------
+let ac=null,master,chordBus,noiseBuf,timer=null,playing=false,nextT=0,stepN=0;
+const BPM=150,E=60/BPM/2; // eighth note
+const chords=[[53,57,60,64],[57,60,64,67],[50,57,60,65],[46,53,57,62]];
+const roots=[29,33,38,34];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function init(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.7;
+  chordBus=ac.createGain();chordBus.connect(lp);lp.connect(master);
+  noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function chord(t,bar){
+  const dur=E*8;
+  chords[bar].forEach(n=>{[-9,9].forEach(det=>{
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=det;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.02);g.gain.setValueAtTime(.045,t+dur-.05);g.gain.linearRampToValueAtTime(0,t+dur);
+    o.connect(g);g.connect(chordBus);o.start(t);o.stop(t+dur+.02);
+  })});
+  const s=ac.createOscillator(),sg=ac.createGain();
+  s.type='sine';s.frequency.value=mf(roots[bar]);
+  sg.gain.setValueAtTime(0,t);sg.gain.linearRampToValueAtTime(.32,t+.03);sg.gain.setValueAtTime(.32,t+dur-.06);sg.gain.linearRampToValueAtTime(0,t+dur);
+  s.connect(sg);sg.connect(master);s.start(t);s.stop(t+dur+.02);
+}
+function kick(t){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);
+  g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+.34);
+  // sidechain pump on the chords
+  chordBus.gain.cancelScheduledValues(t);chordBus.gain.setValueAtTime(.12,t);chordBus.gain.linearRampToValueAtTime(1,t+E*1.6);
+  const ms=Math.max(0,(t-ac.currentTime)*1000);
+  setTimeout(()=>{cover.classList.add('kick');setTimeout(()=>cover.classList.remove('kick'),110);if(visible)pour(8+Math.random()*(W-16),3,4,40)},ms);
+}
+function noise(t,len,freq,type,vol){
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+len+.02);
+}
+function schedule(){
+  while(nextT<ac.currentTime+.12){
+    const s=stepN%32,inBar=s%8,bar=s>>3;
+    if(inBar===0)chord(nextT,bar);
+    if(inBar===0||inBar===5)kick(nextT);
+    if(inBar===4){noise(nextT,.18,1800,'bandpass',.5);noise(nextT+.012,.12,2400,'bandpass',.3)}
+    noise(nextT,inBar%2?.05:.03,8000,'highpass',inBar%2?.12:.06);
+    nextT+=E;stepN++;
+  }
+}
+const cover=document.getElementById('cover');
+const btns=[document.getElementById('playBig'),document.getElementById('playMini')];
+function setUI(){
+  btns[0].textContent=playing?'Pause the loop':'Play the loop';
+  btns[1].textContent=playing?'Pause':'Play';
+  btns[1].classList.toggle('playing',playing);
+}
+function toggle(){
+  if(!ac)init();
+  if(ac.state==='suspended')ac.resume();
+  playing=!playing;
+  if(playing){nextT=ac.currentTime+.06;stepN=0;master.gain.setValueAtTime(.5,ac.currentTime);timer=setInterval(schedule,25);schedule()}
+  else{clearInterval(timer);master.gain.setTargetAtTime(0,ac.currentTime,.05)}
+  setUI();
+}
+btns.forEach(b=>b.addEventListener('click',toggle));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)toggle()});
+})();
+</script>
+</body>
+</html>

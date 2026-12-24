@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Gabriel Nassinger, Front-end Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#15161c;
+    --paper2:#1c1e27;
+    --paper3:#252836;
+    --ink:#efe8d8;
+    --dark:#15161c;
+    --pink:#ff4f8b;
+    --teal:#00c2b8;
+    --yellow:#ffd23f;
+    --blue:#5b7bff;
+    --muted:#9aa0b3;
+    --pad:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--paper)}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Bricolage Grotesque",system-ui,sans-serif;
+    font-size:17px;line-height:1.5;
+    position:relative;overflow-x:hidden;
+  }
+  /* paper grain, light specks on dark stock */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .88 0 0 0 0 .82 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit}
+  .mono{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+  /* top */
+  .top{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
+  .top nav{display:flex;gap:18px}
+  .top a{text-decoration:none;color:var(--muted)}
+  .top a:hover{color:var(--yellow)}
+
+  /* hero */
+  .hero{position:relative;padding-top:36px;padding-bottom:72px}
+  .print{position:relative;height:250px;margin:0 -8px 34px;isolation:isolate}
+  .print span{position:absolute;border-radius:50%;mix-blend-mode:screen}
+  .print .a{width:190px;height:190px;background:var(--pink);left:4%;top:20px;opacity:.9}
+  .print .b{width:150px;height:150px;background:var(--teal);left:36%;top:70px;opacity:.85;border-radius:0}
+  .print .c{width:170px;height:120px;background:var(--yellow);right:2%;top:0;border-radius:90px 90px 0 0;opacity:.9}
+  .print .d{width:70px;height:70px;background:var(--blue);right:22%;top:150px;opacity:.9}
+  h1{
+    font-weight:800;font-size:clamp(54px,15vw,150px);line-height:.88;letter-spacing:-.045em;
+    position:relative;isolation:isolate;
+  }
+  h1 .ghost{position:absolute;left:4px;top:4px;color:var(--pink);opacity:.8;z-index:-1}
+  h1 .line{display:block}
+  .role{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+  .chip{background:var(--ink);color:var(--dark);padding:6px 10px 5px}
+  .chip.t{background:var(--teal)}
+  .chip.y{background:var(--yellow)}
+  .intro{font-size:clamp(20px,5.2vw,28px);line-height:1.3;max-width:620px;margin-top:28px;font-weight:400}
+
+  /* section heads */
+  .head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+  .head .n{color:var(--pink);font-weight:700}
+  h2{font-size:clamp(34px,9vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1}
+
+  /* work */
+  .work{background:var(--paper2);padding:64px 0 40px}
+  .case{padding:0 0 52px}
+  .shot{position:relative;height:220px;overflow:hidden;background:var(--paper);margin-bottom:20px;isolation:isolate}
+  .shot i{position:absolute;display:block;mix-blend-mode:screen}
+  .case-body{display:grid;gap:10px}
+  .case h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .private{background:var(--ink);color:var(--dark);padding:4px 9px 3px}
+  .idx{color:var(--muted)}
+
+  /* shot compositions */
+  .s1 i:nth-child(1){left:0;top:0;width:28%;height:100%;background:var(--teal);opacity:.7}
+  .s1 i:nth-child(2){left:34%;top:14%;width:58%;height:12%;background:var(--ink);opacity:.8}
+  .s1 i:nth-child(3){left:34%;top:34%;width:26%;height:46%;background:var(--yellow);opacity:.85}
+  .s1 i:nth-child(4){left:64%;top:34%;width:28%;height:46%;background:var(--pink);opacity:.8}
+  .s1 i:nth-child(5){left:52%;top:46%;width:22%;height:22%;border-radius:50%;background:var(--blue);opacity:.8}
+
+  .s2 i:nth-child(1){left:6%;top:12%;width:88%;height:10%;background:var(--pink);opacity:.85}
+  .s2 i:nth-child(2){left:6%;top:30%;width:88%;height:8%;background:var(--ink);opacity:.14}
+  .s2 i:nth-child(3){left:6%;top:44%;width:88%;height:8%;background:var(--ink);opacity:.09}
+  .s2 i:nth-child(4){left:6%;top:58%;width:88%;height:8%;background:var(--ink);opacity:.14}
+  .s2 i:nth-child(5){left:60%;top:36%;width:30%;height:52%;background:var(--teal);opacity:.75}
+
+  .s3 i:nth-child(1){left:8%;top:16%;width:22%;height:68%;background:var(--blue);opacity:.8}
+  .s3 i:nth-child(2){left:34%;top:16%;width:22%;height:68%;background:var(--yellow);opacity:.8}
+  .s3 i:nth-child(3){left:60%;top:16%;width:22%;height:68%;background:var(--pink);opacity:.8}
+  .s3 i:nth-child(4){left:20%;top:44%;width:70%;height:14%;background:var(--teal);opacity:.7}
+
+  .s4 i:nth-child(1){left:-6%;top:-20%;width:62%;height:140%;border-radius:50%;background:var(--yellow);opacity:.85}
+  .s4 i:nth-child(2){left:44%;top:18%;width:48%;height:14%;background:var(--ink);opacity:.8}
+  .s4 i:nth-child(3){left:44%;top:40%;width:34%;height:10%;background:var(--pink);opacity:.85}
+  .s4 i:nth-child(4){left:44%;top:58%;width:48%;height:26%;background:var(--teal);opacity:.7}
+
+  /* projects */
+  .projects{padding:72px 0 56px}
+  .proj{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 0;align-items:baseline}
+  .proj:nth-child(odd){background:linear-gradient(90deg,transparent,rgba(255,210,63,.07) 30%,rgba(255,210,63,.07) 70%,transparent)}
+  .proj h3{font-size:clamp(24px,6.5vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+  .stack{grid-column:1 / -1;color:var(--muted)}
+  .links{display:flex;gap:8px}
+  .links a{text-decoration:none;padding:7px 11px 6px;background:var(--ink);color:var(--dark)}
+  .links a.alt{background:var(--teal)}
+  .links a:hover{background:var(--pink)}
+
+  /* contact */
+  .contact{background:var(--paper2);padding:64px 0 40px;position:relative;overflow:hidden;isolation:isolate}
+  .contact::before,.contact::after{content:"";position:absolute;border-radius:50%;mix-blend-mode:screen;z-index:0}
+  .contact::before{width:260px;height:260px;background:var(--pink);right:-70px;top:-90px;opacity:.85}
+  .contact::after{width:180px;height:180px;background:var(--yellow);right:40px;top:30px;opacity:.75}
+  .contact h2{position:relative;z-index:1}
+  .contact .list{position:relative;z-index:1;display:grid;gap:12px;margin-top:28px}
+  .contact a{display:block;text-decoration:none;background:var(--paper3);padding:18px 18px 16px}
+  .contact a:hover{background:var(--yellow);color:var(--dark)}
+  .contact a .mono{display:block;color:var(--muted);margin-bottom:4px}
+  .contact a:hover .mono{color:var(--dark)}
+  .contact a strong{font-size:clamp(20px,5.6vw,30px);font-weight:600;letter-spacing:-.02em;word-break:break-word}
+  .foot{position:relative;z-index:1;margin-top:48px;display:flex;justify-content:space-between;color:var(--muted)}
+
+  @media (min-width:820px){
+    :root{--pad:48px}
+    body{font-size:18px}
+    .hero{padding-top:30px;padding-bottom:110px;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:40px}
+    .print{order:2;height:440px;margin:0}
+    .print .a{width:300px;height:300px;left:0;top:40px}
+    .print .b{width:220px;height:220px;left:38%;top:170px}
+    .print .c{width:240px;height:170px;right:0;top:0;border-radius:120px 120px 0 0}
+    .print .d{width:100px;height:100px;right:10%;top:330px}
+    .work{padding:100px 0 50px}
+    .case{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-bottom:80px}
+    .case:nth-child(even) .shot{order:2}
+    .shot{height:340px;margin:0}
+    .case h3{font-size:34px}
+    .projects{padding:110px 0 80px}
+    .proj{grid-template-columns:1fr 220px auto;padding:26px 16px}
+    .stack{grid-column:auto}
+    .contact{padding:100px 0 50px}
+    .contact::before{width:480px;height:480px;right:-120px;top:-170px}
+    .contact::after{width:300px;height:300px;right:120px;top:60px}
+    .contact .list{grid-template-columns:1fr 1fr;max-width:820px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <span class="mono"><b>G. Nassinger</b></span>
+  <nav class="mono"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="wrap hero">
+  <div class="print" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+  <div>
+    <h1><span class="ghost" aria-hidden="true"><span class="line">Gabriel</span><span class="line">Nassinger</span></span><span class="line">Gabriel</span><span class="line">Nassinger</span></h1>
+    <div class="role mono">
+      <span class="chip">Front-end developer</span>
+      <span class="chip t">React</span><span class="chip y">TypeScript</span><span class="chip t">Node</span><span class="chip y">Deno</span>
+    </div>
+    <p class="intro">I build internal tools and web apps for companies.</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head"><span class="mono n">01</span><h2>Client work</h2></div>
+
+    <article class="case">
+      <div class="shot s1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="case-body">
+        <div class="meta mono"><span class="private">Private</span><span class="idx">Crane and hoist company</span></div>
+        <h3>Internal app for clients, job sites, reports and unit locations</h3>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="shot s2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="case-body">
+        <div class="meta mono"><span class="private">Private</span><span class="idx">Elevator company</span></div>
+        <h3>Reports and client management</h3>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="shot s3" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="case-body">
+        <div class="meta mono"><span class="private">Private</span><span class="idx">Hardware company</span></div>
+        <h3>Device, hardware and firmware version management</h3>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="shot s4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="case-body">
+        <div class="meta mono"><span class="private">Private</span><span class="idx">Draft beer dispenser rentals</span></div>
+        <h3>Client management website, front end</h3>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="head"><span class="mono n">02</span><h2>Personal projects</h2></div>
+    <div>
+      <div class="proj"><h3>svg2hw</h3><span class="stack mono">React, TypeScript</span><div class="links mono"><a href="#">Demo</a><a class="alt" href="#">Code</a></div></div>
+      <div class="proj"><h3>2d-raycaster</h3><span class="stack mono">TypeScript</span><div class="links mono"><a href="#">Demo</a><a class="alt" href="#">Code</a></div></div>
+      <div class="proj"><h3>editable-console</h3><span class="stack mono">TypeScript, Deno</span><div class="links mono"><a href="#">Demo</a><a class="alt" href="#">Code</a></div></div>
+      <div class="proj"><h3>pix-client</h3><span class="stack mono">TypeScript, Node</span><div class="links mono"><a class="alt" href="#">Code</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head"><span class="mono n">03</span><h2>Contact</h2></div>
+    <div class="list">
+      <a href="mailto:hello@nassinger.com"><span class="mono">Email</span><strong>hello@nassinger.com</strong></a>
+      <a href="https://github.com/im-nassinger"><span class="mono">GitHub</span><strong>github.com/im-nassinger</strong></a>
+    </div>
+    <div class="foot mono"><span>Gabriel Nassinger</span><span>2026</span></div>
+  </div>
+</section>
+
+</body>
+</html>

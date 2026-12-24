@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spines / Bands</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+.cap b{display:block;font-weight:800;line-height:1.02;letter-spacing:-.025em;color:var(--c)}
+.cap i{display:block;margin-top:7px;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+.cols{margin-top:40px;display:flex;flex-direction:column;gap:26px}
+.lab{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:4px}
+.bd{position:relative;height:44px;border-radius:12px;overflow:hidden;background:var(--bg2);cursor:pointer;transition:height .7s cubic-bezier(.34,1.3,.64,1)}
+.bd.on{height:clamp(190px,50vw,260px)}
+.bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:saturate(.3) brightness(.32);scale:1.1;transition:filter .5s,scale .8s cubic-bezier(.34,1.3,.64,1)}
+.bd.on img{filter:none;scale:1}
+.bd .row{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px 12px;transition:padding .6s}
+.bd.on .row{padding-top:60px;background:linear-gradient(transparent,rgba(12,10,15,.9))}
+.bd b{font-weight:800;font-size:18px;line-height:1;letter-spacing:-.02em;transition:font-size .5s cubic-bezier(.34,1.3,.64,1),color .4s}
+.bd.on b{font-size:clamp(26px,7vw,36px);color:var(--c)}
+.bd i{font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (min-width:900px){.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}}
+
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec" style="padding-bottom:0">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Tap a band to open it.</p>
+  </div>
+  <div class="wrap"><div class="cols" id="G"></div></div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+<script src="../common.js"></script>
+<script>
+
+const G=document.getElementById('G');
+G.innerHTML=LOVES.map((g,gi)=>`<div style="--c:${g.color}"><p class="lab">${g.label}</p><div class="list">${g.items.map((x,i)=>`<div class="bd${(gi===0&&i===0)||(innerWidth>=900&&i===0)?' on':''}"><img src="${x.src}" alt="" draggable="false"><div class="row"><b>${x.n}</b><i>${x.t}</i></div></div>`).join('')}</div></div>`).join('');
+const open=bd=>{const scope=innerWidth>=900?bd.parentElement:G;scope.querySelectorAll('.on').forEach(o=>o.classList.remove('on'));bd.classList.add('on')};
+G.addEventListener('click',e=>{const bd=e.target.closest('.bd');if(bd&&!bd.classList.contains('on'))open(bd)});
+if(matchMedia('(hover:hover)').matches)G.addEventListener('pointerover',e=>{const bd=e.target.closest('.bd');if(bd&&!bd.classList.contains('on'))open(bd)});
+
+</script>
+</body>
+</html>

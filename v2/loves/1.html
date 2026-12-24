@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I love / 1 Sentence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.say{font-weight:800;font-size:clamp(30px,8.2vw,76px);line-height:1.08;letter-spacing:-.035em;color:#4b4456;max-width:17ch;text-wrap:pretty}
+.say + .say{margin-top:.5em}
+.say .nm{display:inline;color:var(--c);cursor:pointer;transition:opacity .3s}
+.say.dim .nm:not(.on){opacity:.35}
+.pop{position:fixed;left:0;top:0;width:clamp(120px,32vw,210px);z-index:40;pointer-events:none;will-change:transform;opacity:0}
+.pop img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:var(--bg3)}
+.pop i{display:block;margin-top:8px;font:600 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Tap a name to see it.</p>
+    <div id="text" style="margin-top:40px"></div>
+  </div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+<div class="pop" id="pop"><img alt=""><i></i></div>
+
+<script src="common.js"></script>
+<script>
+const text = document.getElementById('text');
+const list = it => it.map((x, i) => (i === it.length - 1 ? 'and ' : '') + `<span class="nm" data-f="${x.f}">${x.n}</span>`).join(it.length > 2 ? ', ' : ' ').replace(', and', ' and');
+text.innerHTML = LOVES.map(g => `<p class="say" style="--c:${g.color}">${g.verb} ${list(g.items)}.</p>`).join('');
+const all = LOVES.flatMap(g => g.items);
+
+const pop = document.getElementById('pop'), img = pop.querySelector('img'), cap = pop.querySelector('i');
+let on = null, tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, s = 0, vs = 0, r = 0, vr = 0, ts = 0;
+function show(el, px, py) {
+  if (on) on.classList.remove('on');
+  on = el; if (!el) { ts = 0; document.querySelectorAll('.say').forEach(p => p.classList.remove('dim')); return; }
+  const it = all.find(a => a.f === el.dataset.f);
+  img.src = it.src; cap.textContent = it.t;
+  el.classList.add('on');
+  document.querySelectorAll('.say').forEach(p => p.classList.toggle('dim', true));
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  tx = Math.min(innerWidth - w - 14, Math.max(14, px - w / 2));
+  ty = py - h - 30 < 10 ? py + 40 : py - h - 30;
+  if (ts === 0) { x = tx; y = ty + 30; vr = (Math.random() - .5) * 30; }
+  ts = 1;
+}
+text.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const n = e.target.closest('.nm'); if (n) show(n, e.clientX, e.clientY); } });
+text.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && e.target.closest('.nm') && !e.relatedTarget?.closest?.('.nm')) show(null); });
+text.addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { const w = pop.offsetWidth, h = pop.offsetHeight; tx = Math.min(innerWidth - w - 14, Math.max(14, e.clientX - w / 2)); ty = e.clientY - h - 30 < 10 ? e.clientY + 40 : e.clientY - h - 30; } });
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  const n = e.target.closest('.nm');
+  if (n && n !== on) show(n, e.clientX, e.clientY); else show(null);
+});
+addEventListener('scroll', () => { if (on && matchMedia('(hover:none)').matches) show(null); }, { passive: true });
+
+(function loop() {
+  vx += (tx - x) * .18; vx *= .68; x += vx;
+  vy += (ty - y) * .18; vy *= .68; y += vy;
+  vs += (ts - s) * .16; vs *= .7; s += vs;
+  vr += (vx * .25 - r) * .12; vr *= .75; r += vr;
+  pop.style.opacity = Math.min(1, s * 1.5).toFixed(2);
+  pop.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${Math.max(0, s).toFixed(3)}) rotate(${r.toFixed(1)}deg)`;
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

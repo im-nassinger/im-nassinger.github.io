@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I love / 3 Decks</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.decks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,4vw,60px);margin-top:56px;max-width:900px}
+.deck{cursor:pointer;user-select:none;-webkit-user-select:none}
+.pile{position:relative;aspect-ratio:2/3;margin:0 6%}
+.card{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:var(--bg3);will-change:transform;transform-origin:50% 90%}
+.card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0);transition:opacity .4s}
+.meta{margin-top:22px}
+.lab{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.nm{display:block;font-weight:800;font-size:clamp(15px,4.2vw,28px);line-height:1.05;letter-spacing:-.02em;color:var(--c);margin-top:8px;min-height:2.1em;text-wrap:balance}
+.count{font:400 10px/1 var(--mono);color:#5a5366;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Three decks. Tap one to deal the next card.</p>
+    <div class="decks" id="decks"></div>
+  </div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+
+<script src="common.js"></script>
+<script>
+const D = document.getElementById('decks');
+const decks = LOVES.map(g => {
+  const el = document.createElement('div');
+  el.className = 'deck'; el.style.setProperty('--c', g.color);
+  el.innerHTML = `<div class="pile"></div><div class="meta"><p class="lab">${g.label}</p><b class="nm"></b><p class="count"></p></div>`;
+  D.appendChild(el);
+  const pile = el.querySelector('.pile');
+  // seed angles so each deck fans a little differently
+  const cards = g.items.map((x, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<img src="${x.src}" alt="" draggable="false">`;
+    pile.appendChild(c);
+    return { el: c, x, rest: (i % 2 ? 1 : -1) * (2 + i * 1.6), p: 0, v: 0, fly: 0, fv: 0 };
+  });
+  const deck = { g, el, cards, order: cards.map((_, i) => i) };
+  el.addEventListener('pointerdown', () => deal(deck));
+  label(deck);
+  return deck;
+});
+function label(d) {
+  const top = d.cards[d.order[0]];
+  d.el.querySelector('.nm').textContent = top.x.n;
+  d.el.querySelector('.count').textContent = `${d.order[0] + 1} / ${d.cards.length}`;
+}
+function deal(d) {
+  const top = d.cards[d.order[0]];
+  top.fv = .16;            // flick it out, it comes back in under the pile
+  d.order.push(d.order.shift());
+  label(d);
+}
+(function loop() {
+  for (const d of decks) {
+    d.order.forEach((ci, depth) => {
+      const c = d.cards[ci];
+      c.v += (depth - c.p) * .1; c.v *= .72; c.p += c.v;
+      c.fv += -c.fly * .09; c.fv *= .86; c.fly += c.fv;
+      const p = c.p, f = c.fly;
+      const rot = (depth === 0 ? 0 : c.rest) * Math.min(1, p) + f * 60;
+      c.el.style.zIndex = 100 - depth + (f > .05 ? 50 : 0);
+      c.el.style.setProperty('--dim', Math.min(.55, p * .14).toFixed(2));
+      c.el.style.transform = `translate3d(${(f * 120 + p * 3).toFixed(1)}%,${(-f * 30 - p * 2.2).toFixed(1)}%,0) rotate(${rot.toFixed(1)}deg) scale(${(1 - p * .035).toFixed(3)})`;
+    });
+  }
+  requestAnimationFrame(loop);
+})();
+// a gentle first deal on each deck once it's in view, so people see it moves
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { decks.forEach((d, i) => setTimeout(() => deal(d), 500 + i * 260)); o.disconnect(); } }), { threshold: .6 }).observe(D);
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spines / Mix</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common.css">
+<style>
+.cap b{display:block;font-weight:800;line-height:1.02;letter-spacing:-.025em;color:var(--c)}
+.cap i{display:block;margin-top:7px;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0 .35em;margin-top:40px;font-weight:800;font-size:clamp(30px,8.4vw,96px);line-height:1;letter-spacing:-.045em}
+.tabs button{color:#2e2936;transition:color .4s;padding:0}
+.tabs button.on{color:var(--c)}
+.strip{display:flex;gap:7px;height:clamp(260px,76vw,480px);margin-top:24px;padding:0 calc(clamp(260px,76vw,480px)*.105)}
+.sp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--bg2);cursor:pointer;transform:skewX(-12deg);border-radius:12px;transition:flex-grow .75s cubic-bezier(.34,1.4,.64,1)}
+.sp.on{flex-grow:4.5}
+.sp.in{animation:in .75s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes in{from{opacity:0;transform:translateY(70px) skewX(-12deg)}to{opacity:1;transform:skewX(-12deg)}}
+.sp .in2{position:absolute;inset:0 -40%;transform:skewX(12deg)}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.3) brightness(.42);scale:1.1;transition:filter .5s,scale .7s cubic-bezier(.34,1.4,.64,1)}
+.sp.on img{filter:none;scale:1}
+.sp .v{position:absolute;left:50%;top:50%;writing-mode:vertical-rl;rotate:180deg;translate:-50% -50%;font-weight:800;font-size:16px;white-space:nowrap;transition:opacity .3s}
+.sp.on .v{opacity:0}
+.sp .cap{position:absolute;left:22.2%;right:22.2%;bottom:0;padding:60px 12px 16px 34px;background:linear-gradient(transparent,rgba(12,10,15,.92));opacity:0;translate:0 10px;transition:opacity .4s .15s,translate .6s .15s cubic-bezier(.34,1.56,.64,1)}
+.sp.on .cap{opacity:1;translate:0 0}
+.cap b{font-size:clamp(20px,5.4vw,32px)}
+.prog{display:flex;gap:6px;margin-top:18px}
+.prog span{height:3px;flex:1;border-radius:2px;background:var(--bg3);overflow:hidden}
+.prog span i{display:block;height:100%;width:0;background:var(--c)}
+
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec" style="padding-bottom:0">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Pick a category, then tap a spine.</p>
+  </div>
+  <div class="wrap"><div class="tabs" id="T"></div><div class="strip" id="S"></div><div class="prog" id="P"></div></div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+<script src="../common.js"></script>
+<script>
+
+const T=document.getElementById('T'),S=document.getElementById('S');let gi=0,touched=false;
+T.innerHTML=LOVES.map((g,i)=>`<button style="--c:${g.color}" class="${i?'':'on'}">${g.key==='shows'?'Shows':g.label}</button>`).join('');
+function show(i){gi=i;const g=LOVES[i];[...T.children].forEach((b,j)=>b.classList.toggle('on',j===i));S.style.setProperty('--c',g.color);
+S.innerHTML=g.items.map((x,j)=>`<div class="sp in${j?'':' on'}" style="animation-delay:${j*55}ms"><div class="in2"><img src="${x.src}" alt="" draggable="false"><span class="v">${x.n}</span><div class="cap"><b>${x.n}</b><i>${x.t}</i></div></div></div>`).join('')}
+const P=document.getElementById('P');
+P.innerHTML=LOVES.map(g=>`<span style="--c:${g.color}"><i></i></span>`).join('');
+T.addEventListener('click',e=>{const b=e.target.closest('button');if(b){touched=true;show([...T.children].indexOf(b));bars()}});
+const open=sp=>{S.querySelector('.on')?.classList.remove('on');sp.classList.add('on');touched=true;bars()};
+S.addEventListener('click',e=>{const sp=e.target.closest('.sp');if(sp)open(sp)});
+if(matchMedia('(hover:hover)').matches)S.addEventListener('pointerover',e=>{const sp=e.target.closest('.sp');if(sp&&!sp.classList.contains('on'))open(sp)});
+// progress bars: one per category, filling as the open spine moves along
+function bars(){const a=[...S.children],i=a.findIndex(c=>c.classList.contains('on'));
+ [...P.children].forEach((b,j)=>{const f=j<gi?1:j>gi?0:(i+1)/a.length;b.firstChild.style.transition='width .5s';b.firstChild.style.width=(f*100)+'%'})}
+show(0);bars();
+let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(S);
+// until someone taps, walk through every spine, then move on to the next tab
+setInterval(()=>{if(touched||!vis)return;const a=[...S.children],i=a.findIndex(c=>c.classList.contains('on'));
+ if(i===a.length-1){show((gi+1)%LOVES.length)}else{a[i].classList.remove('on');a[i+1].classList.add('on')}
+ if(gi===0&&i===a.length-1)[...P.children].forEach(b=>{b.firstChild.style.transition='none';b.firstChild.style.width=0});bars()},1500);
+</script>
+</body>
+</html>

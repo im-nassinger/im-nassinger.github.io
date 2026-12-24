@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I love / 4 Name wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.wall{margin-top:44px;font-weight:800;font-size:clamp(34px,9.6vw,104px);line-height:.98;letter-spacing:-.045em}
+.grp{margin-bottom:.32em}
+.grp .lab{display:block;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.nm{display:inline-block;margin-right:.22em;cursor:pointer;color:#2a2531;transition:color .5s;background-size:cover;background-position:50% 30%;-webkit-background-clip:text;background-clip:text}
+.nm.on{color:transparent;background-image:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),var(--img)}
+.nm.seen:not(.on){color:color-mix(in srgb,var(--c) 38%,#2a2531)}
+.now{display:flex;gap:14px;align-items:center;margin-top:26px;min-height:66px}
+.now img{width:44px;aspect-ratio:2/3;object-fit:cover;border-radius:7px;background:var(--bg3)}
+.now b{display:block;font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.02em}
+.now i{display:block;font:400 10px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Tap a name.</p>
+    <div class="wall" id="wall"></div>
+    <div class="now" id="now"><img alt=""><div><b></b><i></i></div></div>
+  </div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+
+<script src="common.js"></script>
+<script>
+const wall = document.getElementById('wall');
+wall.innerHTML = LOVES.map(g => `<div class="grp" style="--c:${g.color}"><span class="lab">${g.label}</span>${g.items.map(x =>
+  `<span class="nm" data-f="${x.f}" style="--img:url(${x.src})">${x.n}</span>`).join(' ')}</div>`).join('');
+const all = LOVES.flatMap(g => g.items.map(x => ({ ...x, color: g.color })));
+const els = [...wall.querySelectorAll('.nm')];
+const now = document.getElementById('now');
+let idx = -1, auto = true;
+function pick(i) {
+  els[idx]?.classList.remove('on');
+  idx = i; const el = els[i], it = all[i];
+  el.classList.add('on', 'seen');
+  now.querySelector('img').src = it.src;
+  now.querySelector('b').textContent = it.n; now.querySelector('b').style.color = it.color;
+  now.querySelector('i').textContent = it.t;
+  now.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+}
+wall.addEventListener('click', e => { const n = e.target.closest('.nm'); if (n) { auto = false; pick(els.indexOf(n)); } });
+if (matchMedia('(hover:hover)').matches) wall.addEventListener('pointerover', e => { const n = e.target.closest('.nm'); if (n && els.indexOf(n) !== idx) { auto = false; pick(els.indexOf(n)); } });
+pick(0);
+let vis = false;
+new IntersectionObserver(es => vis = es[0].isIntersecting).observe(wall);
+setInterval(() => { if (auto && vis) pick((idx + 1) % els.length); }, 1300);
+</script>
+</body>
+</html>

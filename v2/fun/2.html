@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Nassinger, running</title>
+<meta name="theme-color" content="#0b0a0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a0f;--bg2:#15131c;--bg3:#1d1a26;--ink:#ece6dc;--dim:#8f8999;
+  --amber:#ffb347;--pink:#ff5f8f;--violet:#9b7bff;--mint:#5ff0c0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--display);line-height:1.4;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas{display:block}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:var(--pink);color:var(--bg)}
+
+.chrome{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 12px;z-index:20;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+.chrome>*{pointer-events:auto;background:rgba(11,10,15,.82);padding:8px 12px;border-radius:999px}
+.status{color:var(--dim)}
+.status b{color:var(--ink);font-weight:600;margin-right:8px}
+.status em{font-style:normal;color:var(--mint)}
+.pro{color:var(--dim);transition:color .2s,background .2s}
+.pro:hover{color:var(--bg);background:var(--ink)}
+
+.hero{position:relative;height:100svh;min-height:540px;overflow:hidden}
+#sand{width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.hero-meta{position:absolute;left:16px;right:16px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.role{font-size:17px;line-height:1.3;max-width:22ch;font-weight:500}
+.role span{display:block;color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:6px;letter-spacing:.02em}
+.hint{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right;line-height:1.6}
+.hint b{color:var(--amber);font-weight:400}
+
+section{position:relative;padding:104px 16px}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.kicker{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.03em;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.kicker i{font-style:normal;color:var(--amber)}
+h2{font-size:clamp(54px,15vw,150px);font-weight:800;line-height:.86;letter-spacing:-.035em}
+.lede{font-size:18px;color:var(--dim);max-width:32ch;margin-top:20px;line-height:1.4}
+.lede b{color:var(--ink);font-weight:500}
+
+/* about */
+#ropes{width:calc(100% + 32px);margin:36px -16px 0;touch-action:pan-y}
+
+/* lab */
+.lab-list{display:grid;gap:64px;margin-top:64px}
+.exp{display:grid;gap:14px}
+.exp canvas{width:100%;aspect-ratio:16/10;background:var(--bg2);border-radius:18px;touch-action:pan-y}
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.exp-top span:last-child{color:var(--mint)}
+.exp h3{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1}
+.exp p{color:var(--dim);font-size:16px}
+.exp:nth-child(1) .exp-top span:last-child{color:var(--mint)}
+.exp:nth-child(2) .exp-top span:last-child{color:var(--pink)}
+.exp:nth-child(3) .exp-top span:last-child{color:var(--amber)}
+.exp:nth-child(4) .exp-top span:last-child{color:var(--violet)}
+.exp:nth-child(5) .exp-top span:last-child{color:var(--pink)}
+
+/* projects */
+#projects,#clients{overflow:hidden}
+.bg-sim{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#rulebg{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 45%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 45%,#000 100%)}
+.rows{margin-top:56px;display:grid;gap:8px}
+.proj{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 16px;padding:18px 0 22px}
+.proj .n{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.proj h3{font-size:clamp(38px,11vw,96px);font-weight:800;letter-spacing:-.035em;line-height:.92;transition:color .25s,transform .35s cubic-bezier(.2,.8,.2,1);word-break:break-word}
+.proj:hover h3{color:var(--mint);transform:translateX(10px)}
+.proj .stack{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px}
+.links{display:flex;gap:8px;padding-bottom:4px}
+.links a,.tag{font-family:var(--mono);font-size:12px;padding:9px 14px;border-radius:999px;background:var(--bg3);transition:background .2s,color .2s;white-space:nowrap}
+.links a:first-child{background:var(--ink);color:var(--bg)}
+.links a:hover{background:var(--amber);color:var(--bg)}
+
+.client{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start;padding:20px 0}
+.client h3{font-size:clamp(26px,7vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1}
+.client p{grid-column:1;color:var(--dim);font-size:16px}
+.client .tag{grid-row:1/3;grid-column:2;background:rgba(255,95,143,.14);color:var(--pink);align-self:center}
+
+/* contact */
+#contact{padding-bottom:0}
+.contact-links{display:grid;gap:4px;margin-top:40px}
+.contact-links a{font-size:clamp(28px,8.5vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.1;width:max-content;max-width:100%;transition:color .2s;word-break:break-all}
+.contact-links a:hover{color:var(--amber)}
+.contact-links a span{font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.03em;display:block;margin-bottom:2px}
+#doll{width:calc(100% + 32px);margin:48px -16px 0;height:300px;touch-action:pan-y;cursor:grab}
+footer{display:flex;justify-content:space-between;padding:18px 16px 28px;font-family:var(--mono);font-size:11px;color:var(--dim);background:var(--bg2)}
+
+@media (min-width:900px){
+  .chrome{padding:18px 22px}
+  .hero-meta{left:28px;right:28px;bottom:28px}
+  .role{font-size:20px}
+  section{padding:150px 28px}
+  #ropes,#doll{width:calc(100% + 56px);margin-left:-28px;margin-right:-28px}
+  .lab-list{grid-template-columns:1fr 1fr;column-gap:48px;row-gap:96px}
+  .exp:nth-child(even){transform:translateY(120px)}
+  .lab-list{padding-bottom:120px}
+  .rows{gap:0}
+  .client{padding:26px 0}
+  footer{padding:20px 28px 30px}
+}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <span class="status"><b>GN</b><em id="simcount">1</em> sims live</span>
+  <a class="pro" href="#professional">Professional mode</a>
+</div>
+
+<header class="hero" id="top">
+  <h1 class="sr">Gabriel Nassinger</h1>
+  <canvas id="sand" class="px" aria-label="Falling sand simulation piling up on the letters of the name Gabriel Nassinger"></canvas>
+  <div class="hero-meta">
+    <p class="role">Front-end developer. React, TypeScript, Node, Deno.<span>the name is a wall. the sand is real.</span></p>
+    <p class="hint">drag to pour<br><b>falling sand</b>, 60 steps/s</p>
+  </div>
+</header>
+
+<main>
+<section id="love">
+  <div class="wrap">
+    <div class="kicker"><span>01 / things I love</span><i>running: verlet ropes</i></div>
+    <h2>Things<br>I love</h2>
+    <p class="lede">Games, music and shows that stuck with me. <b>Grab one and throw it.</b> They are on ropes.</p>
+    <ul class="sr">
+      <li>Games: Inside, Teardown</li>
+      <li>Music: Flume, Droeloe, Roy Knox, RomancePlanet, classic NCS tracks from the 2016 future bass era</li>
+      <li>Shows and movies: Adventure Time, Rick and Morty, Ready Player One</li>
+      <li>2016 nostalgia</li>
+    </ul>
+  </div>
+  <canvas id="ropes" aria-hidden="true"></canvas>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="kicker"><span>02 / lab</span><i>running: 5 previews</i></div>
+    <h2>Lab</h2>
+    <p class="lede">Small experiments, built from scratch in TypeScript. <b>Every preview here is running live.</b></p>
+    <div class="lab-list">
+      <article class="exp">
+        <canvas id="cloth" aria-label="Verlet cloth simulation"></canvas>
+        <div class="exp-top"><span>lab/01</span><span>drag it. pull hard to tear</span></div>
+        <h3>Verlet physics</h3>
+        <p>Cloth, ropes, ragdolls.</p>
+      </article>
+      <article class="exp">
+        <canvas id="life" class="px" aria-label="Game of Life simulation"></canvas>
+        <div class="exp-top"><span>lab/02</span><span>tap to drop a glider</span></div>
+        <h3>Cellular automata</h3>
+        <p>Game of Life, falling sand. The sand at the top of this page is one too.</p>
+      </article>
+      <article class="exp">
+        <canvas id="ray" class="px" aria-label="First-person raycaster walking through a dungeon"></canvas>
+        <div class="exp-top"><span>lab/03</span><span>tap to turn around</span></div>
+        <h3>Raycaster</h3>
+        <p>First-person dungeon.</p>
+      </article>
+      <article class="exp">
+        <canvas id="wfc" aria-label="Wave function collapse generating a dungeon map"></canvas>
+        <div class="exp-top"><span>lab/04</span><span>collapsing one cell at a time</span></div>
+        <h3>Wave function collapse</h3>
+        <p>Dungeon maps.</p>
+      </article>
+      <article class="exp">
+        <canvas id="torus" aria-label="Flat shaded 3D torus"></canvas>
+        <div class="exp-top"><span>lab/05</span><span>swipe sideways to spin</span></div>
+        <h3>Simple 3D renderer</h3>
+        <p>Built from scratch.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <canvas id="lifebg" class="bg-sim" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker"><span>03 / projects</span><i>background: game of life, B3/S23</i></div>
+    <h2>Projects</h2>
+    <p class="lede">Move over this section. <b>You are feeding it.</b></p>
+    <div class="rows">
+      <div class="proj"><span class="n">p/01</span><div><h3>svg2hw</h3><div class="stack">React, TypeScript</div></div><div class="links"><a href="#">Demo</a><a href="#">Code</a></div></div>
+      <div class="proj"><span class="n">p/02</span><div><h3>2d-raycaster</h3><div class="stack">TypeScript</div></div><div class="links"><a href="#">Demo</a><a href="#">Code</a></div></div>
+      <div class="proj"><span class="n">p/03</span><div><h3>editable-console</h3><div class="stack">TypeScript, Deno</div></div><div class="links"><a href="#">Demo</a><a href="#">Code</a></div></div>
+      <div class="proj"><span class="n">p/04</span><div><h3>pix-client</h3><div class="stack">TypeScript, Node</div></div><div class="links"><a href="#">Demo</a><a href="#">Code</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="clients">
+  <canvas id="rulebg" class="bg-sim px" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="kicker"><span>04 / client work</span><i>background: elementary automaton, rule <span id="rule">30</span></i></div>
+    <h2>Client<br>work</h2>
+    <p class="lede">Built for real companies. <b>The code stays private.</b></p>
+    <div class="rows">
+      <div class="client"><h3>Crane and hoist company</h3><p>Internal app.</p><span class="tag">Private</span></div>
+      <div class="client"><h3>Elevator company</h3><p>Reports and client management.</p><span class="tag">Private</span></div>
+      <div class="client"><h3>Hardware company</h3><p>Device and firmware version management.</p><span class="tag">Private</span></div>
+      <div class="client"><h3>Draft beer dispenser rentals</h3><p>Client website.</p><span class="tag">Private</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker"><span>05 / contact</span><i>running: verlet ragdoll</i></div>
+    <h2>Say hi</h2>
+    <div class="contact-links">
+      <a href="https://github.com/im-nassinger"><span>github</span>github.com/im-nassinger</a>
+      <a href="mailto:hello@example.com"><span>email</span>Email me</a>
+    </div>
+  </div>
+  <canvas id="doll" aria-label="Ragdoll you can throw around"></canvas>
+</section>
+</main>
+
+<footer><span>Gabriel Nassinger</span><a href="#top">back to the sand</a></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const TAU = Math.PI * 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- scheduler: only visible sims step, fixed 60Hz ---------- */
+const sims = [];
+const countEl = $('#simcount');
+const io = new IntersectionObserver(es => {
+  for (const e of es) for (const s of sims) if (s.el === e.target) s.visible = e.isIntersecting;
+  countEl.textContent = sims.filter(s => s.visible).length;
+}, { rootMargin: '40px' });
+function addSim(el, sim) { sim.el = el; sim.visible = false; sims.push(sim); sim.resize(); io.observe(el); return sim; }
+
+let last = performance.now(), acc = 0, frame = 0;
+function loop(now) {
+  let dt = (now - last) / 1000; last = now;
+  if (dt > 0.1) dt = 0.1;
+  acc += dt;
+  let n = 0;
+  while (acc >= 1 / 60 && n < 3) {
+    frame++;
+    for (const s of sims) if (s.visible) s.step(frame);
+    acc -= 1 / 60; n++;
+  }
+  if (n === 3) acc = 0;
+  for (const s of sims) if (s.visible) s.draw();
+  requestAnimationFrame(loop);
+}
+
+let lastW = innerWidth, rt;
+addEventListener('resize', () => {
+  clearTimeout(rt);
+  rt = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; sims.forEach(s => s.resize()); } }, 150);
+});
+
+/* pointer helper: pan-y keeps vertical scrolling; grabs block scroll only on a hit */
+function interact(cv, h) {
+  let on = false;
+  const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => {
+    const [x, y] = loc(e);
+    on = !!(h.down && h.down(x, y));
+    if (on) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
+  });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = loc(e);
+    if (on) h.move && h.move(x, y);
+    else if (e.pointerType === 'mouse' && h.hover) h.hover(x, y);
+  });
+  const end = () => { if (on) { on = false; h.up && h.up(); } };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  if (h.hit) cv.addEventListener('touchstart', e => {
+    const [x, y] = loc(e.touches[0]);
+    if (h.hit(x, y)) e.preventDefault();
+  }, { passive: false });
+}
+
+function vec(cv) {
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.max(1, Math.round(r.width * DPR));
+  cv.height = Math.max(1, Math.round(r.height * DPR));
+  const c = cv.getContext('2d');
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  return { c, W: r.width, H: r.height };
+}
+function rr(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+}
+const abgr = (r, g, b, a = 255) => ((a << 24) | (b << 16) | (g << 8) | r) >>> 0;
+const BG = abgr(11, 10, 15);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- 1. HERO: falling sand on the name ---------- */
+const sand = (() => {
+  const cv = $('#sand'), ctx = cv.getContext('2d');
+  let W, H, cs, g, img, buf, hue = 0, tt = 0, pourX = 0, pourY = 0, pourT = 0;
+  const pal = new Uint32Array(256);
+  const stops = [[255,179,71],[255,95,143],[155,123,255],[95,240,192],[255,179,71]];
+  for (let i = 0; i < 240; i++) {
+    const t = i / 240 * 4, k = Math.floor(t), f = t - k, a = stops[k], b = stops[k + 1];
+    pal[i + 2] = abgr(lerp(a[0], b[0], f) | 0, lerp(a[1], b[1], f) | 0, lerp(a[2], b[2], f) | 0);
+  }
+  pal[0] = BG; pal[1] = abgr(236, 230, 220);
+  const em = [{ p: 0.3, s: 0.7 }, { p: 2.1, s: 0.45 }, { p: 4.4, s: 0.3 }];
+
+  function raster() {
+    for (let i = 0; i < g.length; i++) if (g[i] === 1) g[i] = 0;
+    const o = document.createElement('canvas'); o.width = W; o.height = H;
+    const c = o.getContext('2d');
+    const two = W / H < 1.45;
+    const lines = two ? ['GABRIEL', 'NASSINGER'] : ['GABRIEL NASSINGER'];
+    const setFont = fs => {
+      c.font = `800 ${fs}px "Bricolage Grotesque", system-ui, sans-serif`;
+      if ('letterSpacing' in c) c.letterSpacing = Math.max(1, Math.round(fs * 0.05)) + 'px';
+    };
+    setFont(100);
+    const mw = Math.max(...lines.map(l => c.measureText(l).width));
+    let fs = Math.floor(100 * (W * 0.86) / mw);
+    fs = Math.min(fs, Math.floor(H * (two ? 0.2 : 0.3)));
+    setFont(fs);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
+    const lh = fs * 0.95, cy = H * 0.43;
+    lines.forEach((l, i) => c.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+    const d = c.getImageData(0, 0, W, H).data;
+    for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 120) g[i] = 1;
+  }
+  function spawn(i) { if (g[i] === 0) g[i] = 2 + ((hue + Math.random() * 10) | 0) % 240; }
+
+  const sim = {
+    resize() {
+      const r = cv.getBoundingClientRect();
+      cs = r.width < 640 ? 3 : 4;
+      W = Math.max(60, Math.floor(r.width / cs));
+      H = Math.max(60, Math.floor(r.height / cs));
+      cv.width = W; cv.height = H;
+      g = new Uint8Array(W * H);
+      img = ctx.createImageData(W, H);
+      buf = new Uint32Array(img.data.buffer);
+      raster();
+      // opening rain
+      for (let y = 0; y < H * 0.32; y++) for (let x = 0; x < W; x++) if (Math.random() < 0.16) spawn(y * W + x);
+    },
+    raster: () => raster(),
+    step(f) {
+      tt++;
+      hue = (hue + 0.12) % 240;
+      const rate = reduce ? 1 : 2;
+      for (const e of em) {
+        const x = Math.floor((0.5 + 0.46 * Math.sin(tt * 0.006 * e.s + e.p)) * W);
+        for (let k = 0; k < rate; k++) {
+          const xx = x + ((Math.random() * 5) | 0) - 2;
+          if (xx >= 0 && xx < W) spawn(xx);
+        }
+      }
+      if (pourT > 0) {
+        pourT--;
+        for (let k = 0; k < 10; k++) {
+          const x = pourX + ((Math.random() * 9) | 0) - 4, y = pourY + ((Math.random() * 9) | 0) - 4;
+          if (x >= 0 && x < W && y >= 0 && y < H) spawn(y * W + x);
+        }
+      }
+      for (let pass = 0; pass < 2; pass++) {
+        const base = (H - 1) * W;
+        for (let x = 0; x < W; x++) if (g[base + x] > 1) g[base + x] = 0; // drains off the bottom
+        for (let y = H - 2; y >= 0; y--) {
+          const row = y * W, nrow = row + W, ltr = ((y + f + pass) & 1) === 1;
+          for (let n = 0; n < W; n++) {
+            const x = ltr ? n : W - 1 - n, i = row + x, v = g[i];
+            if (v < 2) continue;
+            if (g[nrow + x] === 0) { g[nrow + x] = v; g[i] = 0; continue; }
+            const s = Math.random() < 0.5 ? -1 : 1, x1 = x + s, x2 = x - s;
+            if (x1 >= 0 && x1 < W && g[nrow + x1] === 0) { g[nrow + x1] = v; g[i] = 0; }
+            else if (x2 >= 0 && x2 < W && g[nrow + x2] === 0) { g[nrow + x2] = v; g[i] = 0; }
+          }
+        }
+      }
+    },
+    draw() {
+      for (let i = 0; i < g.length; i++) buf[i] = pal[g[i]];
+      ctx.putImageData(img, 0, 0);
+    }
+  };
+  const pour = (x, y) => {
+    const r = cv.getBoundingClientRect();
+    pourX = Math.floor(x / r.width * W); pourY = Math.floor(y / r.height * H); pourT = 8;
+  };
+  interact(cv, { down(x, y) { pour(x, y); return true; }, move: pour, hover: pour });
+  return addSim(cv, sim);
+})();
+
+/* ---------- 2. THINGS I LOVE: tags on verlet ropes ---------- */
+const ropes = (() => {
+  const cv = $('#ropes');
+  const COL = { game: '#5ff0c0', music: '#ff5f8f', watching: '#ffb347', nostalgia: '#9b7bff' };
+  const items = [
+    ['game', 'Inside'], ['music', 'Flume'], ['watching', 'Adventure Time'], ['music', 'Droeloe'],
+    ['game', 'Teardown'], ['watching', 'Rick and Morty'], ['music', 'Roy Knox'], ['nostalgia', '2016'],
+    ['music', 'RomancePlanet'], ['watching', 'Ready Player One'], ['music', 'Classic NCS']
+  ];
+  const CAT = { game: 'game', music: 'music', watching: 'watching', nostalgia: 'nostalgia' };
+  let c, W, H, tags = [], drag = null, t = 0, fsz = 16;
+  const N = 9;
+
+  function layout() {
+    const w = cv.getBoundingClientRect().width;
+    const cols = w < 520 ? 2 : w < 900 ? 3 : 5;
+    const rows = Math.ceil(items.length / cols);
+    const gap = w < 520 ? 100 : 118;
+    cv.style.height = (rows * gap + 90) + 'px';
+    return { cols, rows, gap };
+  }
+  const sim = {
+    resize() {
+      const L = layout();
+      ({ c, W, H } = vec(cv));
+      fsz = W < 520 ? 15 : 17;
+      tags = items.map(([cat, name], i) => {
+        const col = i % L.cols, row = Math.floor(i / L.cols);
+        c.font = `600 ${fsz}px "Bricolage Grotesque", system-ui, sans-serif`;
+        const tw = c.measureText(name).width;
+        c.font = `400 10px "JetBrains Mono", monospace`;
+        const cw = c.measureText(CAT[cat]).width;
+        const w = Math.max(tw, cw) + 30, h = 54;
+        const ax = (col + 0.5 + ((row % 3) - 1) * 0.22) * W / L.cols;
+        const len = 30 + row * L.gap + (col % 2) * 18;
+        const pts = [];
+        for (let k = 0; k < N; k++) { const y = len * k / (N - 1); pts.push({ x: ax, y, px: ax + (k ? (Math.random() - 0.5) * 6 : 0), py: y }); }
+        return { cat, name, w, h, ax, seg: len / (N - 1), pts, ang: 0 };
+      });
+    },
+    step() {
+      t += 1 / 60;
+      for (const tg of tags) {
+        const p = tg.pts;
+        for (let k = 1; k < N; k++) {
+          const q = p[k], vx = (q.x - q.px) * 0.985, vy = (q.y - q.py) * 0.985;
+          q.px = q.x; q.py = q.y;
+          q.x += vx + (k === N - 1 ? Math.sin(t * 1.1 + tg.ax * 0.03) * 0.03 : 0);
+          q.y += vy + 0.35;
+        }
+      }
+      for (let it = 0; it < 6; it++) {
+        for (const tg of tags) {
+          const p = tg.pts;
+          p[0].x = tg.ax; p[0].y = 0;
+          if (drag && drag.tg === tg) { const e = p[N - 1]; e.x = drag.x - drag.ox; e.y = drag.y - drag.oy; }
+          for (let k = 0; k < N - 1; k++) {
+            const a = p[k], b = p[k + 1];
+            const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-4;
+            const diff = (d - tg.seg) / d;
+            let wa = k === 0 ? 0 : 0.5, wb = k === 0 ? 1 : 0.5;
+            if (k + 1 === N - 1) { wa = k === 0 ? 0 : 0.8; wb = 1 - wa; }
+            if (drag && drag.tg === tg && k + 1 === N - 1) { wa = 1; wb = 0; }
+            a.x += dx * diff * wa; a.y += dy * diff * wa;
+            b.x -= dx * diff * wb; b.y -= dy * diff * wb;
+          }
+        }
+        // tags bump into each other
+        for (let i = 0; i < tags.length; i++) for (let j = i + 1; j < tags.length; j++) {
+          const A = tags[i], B = tags[j], a = A.pts[N - 1], b = B.pts[N - 1];
+          const dx = (b.x) - (a.x), dy = (b.y + B.h / 2) - (a.y + A.h / 2);
+          const ox = (A.w + B.w) / 2 + 4 - Math.abs(dx), oy = (A.h + B.h) / 2 + 4 - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) { const s = (dx < 0 ? -1 : 1) * ox * 0.5; a.x -= s; b.x += s; }
+            else { const s = (dy < 0 ? -1 : 1) * oy * 0.5; a.y -= s; b.y += s; }
+          }
+        }
+        for (const tg of tags) {
+          const e = tg.pts[N - 1];
+          e.x = Math.max(tg.w / 2 + 4, Math.min(W - tg.w / 2 - 4, e.x));
+          e.y = Math.min(H - tg.h - 4, e.y);
+        }
+      }
+      for (const tg of tags) {
+        const a = tg.pts[N - 2], b = tg.pts[N - 1];
+        tg.ang = -Math.atan2(b.x - a.x, b.y - a.y);
+      }
+    },
+    draw() {
+      c.clearRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(236,230,220,.22)'; c.lineWidth = 1;
+      c.beginPath();
+      for (const tg of tags) { const p = tg.pts; c.moveTo(p[0].x, p[0].y); for (let k = 1; k < N; k++) c.lineTo(p[k].x, p[k].y); }
+      c.stroke();
+      for (const tg of tags) {
+        const e = tg.pts[N - 1];
+        c.save(); c.translate(e.x, e.y); c.rotate(tg.ang);
+        c.fillStyle = COL[tg.cat];
+        rr(c, -tg.w / 2, 0, tg.w, tg.h, 14); c.fill();
+        c.fillStyle = '#0b0a0f';
+        c.beginPath(); c.arc(0, 7, 2.5, 0, TAU); c.fill();
+        c.globalAlpha = 0.55; c.font = '400 10px "JetBrains Mono", monospace';
+        c.fillText(CAT[tg.cat], -tg.w / 2 + 15, 22);
+        c.globalAlpha = 1; c.font = `600 ${fsz}px "Bricolage Grotesque", system-ui, sans-serif`;
+        c.fillText(tg.name, -tg.w / 2 + 15, 42);
+        c.restore();
+      }
+    }
+  };
+  const find = (x, y) => {
+    for (let i = tags.length - 1; i >= 0; i--) {
+      const tg = tags[i], e = tg.pts[N - 1];
+      if (x > e.x - tg.w / 2 - 8 && x < e.x + tg.w / 2 + 8 && y > e.y - 8 && y < e.y + tg.h + 8) return tg;
+    }
+    return null;
+  };
+  interact(cv, {
+    hit: (x, y) => !!find(x, y),
+    down(x, y) { const tg = find(x, y); if (!tg) return false; const e = tg.pts[N - 1]; drag = { tg, x, y, ox: x - e.x, oy: y - e.y }; cv.style.cursor = 'grabbing'; return true; },
+    move(x, y) { drag.x = x; drag.y = y; },
+    up() { drag = null; cv.style.cursor = ''; },
+    hover(x, y) { cv.style.cursor = find(x, y) ? 'grab' : ''; }
+  });
+  return addSim(cv, sim);
+})();
+
+/* ---------- 3a. LAB: verlet cloth ---------- */
+addSim($('#cloth'), (() => {
+  const cv = $('#cloth');
+  let c, W, H, pts, cons, drag = null, t = 0, torn = 0, tornAt = 0;
+  const COLS = 17, ROWS = 11;
+  function build() {
+    const sp = Math.min(W * 0.84 / (COLS - 1), H * 0.74 / (ROWS - 1));
+    const x0 = (W - sp * (COLS - 1)) / 2, y0 = H * 0.12;
+    pts = []; cons = []; torn = 0;
+    for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+      const x = x0 + q * sp, y = y0 + r * sp;
+      pts.push({ x, y, px: x, py: y, pin: r === 0 && q % 4 === 0 });
+    }
+    for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+      const i = r * COLS + q;
+      if (q < COLS - 1) cons.push([i, i + 1, sp, true]);
+      if (r < ROWS - 1) cons.push([i, i + COLS, sp, true]);
+    }
+  }
+  const nearest = (x, y) => {
+    let best = null, bd = 34 * 34;
+    for (const p of pts) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+  interact(cv, {
+    hit: (x, y) => !!nearest(x, y),
+    down(x, y) { const p = nearest(x, y); if (!p) return false; drag = { p, x, y }; return true; },
+    move(x, y) { drag.x = x; drag.y = y; },
+    up() { drag = null; }
+  });
+  return {
+    resize() { ({ c, W, H } = vec(cv)); build(); },
+    step() {
+      t += 1 / 60;
+      const wind = Math.sin(t * 0.8) * 0.05 + Math.sin(t * 2.1) * 0.025;
+      for (const p of pts) {
+        if (p.pin) continue;
+        const vx = (p.x - p.px) * 0.99, vy = (p.y - p.py) * 0.99;
+        p.px = p.x; p.py = p.y;
+        p.x += vx + wind * (0.6 + 0.4 * Math.sin(t * 3 + p.y * 0.06));
+        p.y += vy + 0.16;
+      }
+      for (let it = 0; it < 4; it++) {
+        if (drag) { drag.p.x = drag.x; drag.p.y = drag.y; }
+        for (const k of cons) {
+          if (!k[3]) continue;
+          const a = pts[k[0]], b = pts[k[1]];
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-4;
+          if (d > k[2] * 3.4) { k[3] = false; torn++; tornAt = t; continue; }
+          const diff = (d - k[2]) / d * 0.5;
+          const fa = a.pin ? 0 : 1, fb = b.pin ? 0 : 1, s = fa + fb || 1;
+          a.x += dx * diff * 2 * fa / s; a.y += dy * diff * 2 * fa / s;
+          b.x -= dx * diff * 2 * fb / s; b.y -= dy * diff * 2 * fb / s;
+        }
+      }
+      for (const p of pts) {
+        if (p.y > H - 4) { p.y = H - 4; p.px = p.x - (p.x - p.px) * 0.6; }
+        if (p.x < 2) p.x = 2; if (p.x > W - 2) p.x = W - 2;
+      }
+      if (torn && !drag && t - tornAt > 4) build();
+    },
+    draw() {
+      c.clearRect(0, 0, W, H);
+      c.strokeStyle = 'rgba(95,240,192,.9)'; c.lineWidth = 1.2;
+      c.beginPath();
+      for (const k of cons) if (k[3]) { const a = pts[k[0]], b = pts[k[1]]; c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); }
+      c.stroke();
+      c.fillStyle = '#ffb347';
+      for (const p of pts) if (p.pin) c.fillRect(p.x - 3, p.y - 3, 6, 6);
+    }
+  };
+})());
+
+/* shared Game of Life step (wrapping) */
+function lifeStep(a, b, W, H) {
+  let pop = 0;
+  for (let y = 0; y < H; y++) {
+    const ym = ((y - 1 + H) % H) * W, y0 = y * W, yp = ((y + 1) % H) * W;
+    for (let x = 0; x < W; x++) {
+      const xm = (x - 1 + W) % W, xp = (x + 1) % W;
+      const n = a[ym + xm] + a[ym + x] + a[ym + xp] + a[y0 + xm] + a[y0 + xp] + a[yp + xm] + a[yp + x] + a[yp + xp];
+      const r = (n === 3 || (a[y0 + x] && n === 2)) ? 1 : 0;
+      b[y0 + x] = r; pop += r;
+    }
+  }
+  return pop;
+}
+
+/* ---------- 3b. LAB: game of life with heat trails ---------- */
+addSim($('#life'), (() => {
+  const cv = $('#life'), ctx = cv.getContext('2d');
+  const W = 96, H = 60;
+  cv.width = W; cv.height = H;
+  let a = new Uint8Array(W * H), b = new Uint8Array(W * H), heat = new Uint8Array(W * H), gen = 0;
+  const img = ctx.createImageData(W, H), buf = new Uint32Array(img.data.buffer);
+  const pal = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) { const t = i / 255; pal[i] = abgr(lerp(11, 155, t) | 0, lerp(10, 123, t * 0.9) | 0, lerp(15, 255, t) | 0); }
+  const ALIVE = abgr(255, 95, 143);
+  const seed = () => { for (let i = 0; i < a.length; i++) a[i] = Math.random() < 0.22 ? 1 : 0; gen = 0; };
+  seed();
+  const glider = (cx, cy) => {
+    [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].forEach(([x, y]) => { a[((cy + y + H) % H) * W + ((cx + x + W) % W)] = 1; });
+  };
+  interact(cv, { down(x, y) { const r = cv.getBoundingClientRect(); glider(Math.floor(x / r.width * W) - 1, Math.floor(y / r.height * H) - 1); return false; } });
+  return {
+    resize() {},
+    step(f) {
+      if (f % 5) return;
+      const pop = lifeStep(a, b, W, H);
+      [a, b] = [b, a];
+      gen++;
+      for (let i = 0; i < a.length; i++) heat[i] = a[i] ? 255 : Math.max(0, heat[i] - 26);
+      if (pop < 60 || gen > 900) seed();
+      else if (gen % 140 === 0) glider((Math.random() * W) | 0, (Math.random() * H) | 0);
+    },
+    draw() {
+      for (let i = 0; i < a.length; i++) buf[i] = a[i] ? ALIVE : pal[heat[i] >> 1];
+      ctx.putImageData(img, 0, 0);
+    }
+  };
+})());
+
+/* ---------- 3c. LAB: raycaster on autopilot ---------- */
+addSim($('#ray'), (() => {
+  const cv = $('#ray'), c = cv.getContext('2d');
+  const RW = 160, RH = 100, FOV = 1.05;
+  cv.width = RW; cv.height = RH;
+  const MAP = [
+    '1111111111111111',
+    '1000000010000001',
+    '1011110010111101',
+    '1010000000000101',
+    '1010111011110101',
+    '1000100000010001',
+    '1110101111010111',
+    '1000001001000001',
+    '1011101001011101',
+    '1000000000000001',
+    '1111111111111111'];
+  const MW = MAP[0].length, MH = MAP.length;
+  const wall = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || MAP[y | 0][x | 0] === '1';
+  let px = 1.5, py = 1.5, a = 0, target = null, phase = 0, lastCell = -1;
+  function cast(ox, oy, ang) {
+    const rdx = Math.cos(ang), rdy = Math.sin(ang);
+    let mx = ox | 0, my = oy | 0;
+    const ddx = Math.abs(1 / rdx), ddy = Math.abs(1 / rdy);
+    let sx, sy, sdx, sdy, side = 0;
+    if (rdx < 0) { sx = -1; sdx = (ox - mx) * ddx; } else { sx = 1; sdx = (mx + 1 - ox) * ddx; }
+    if (rdy < 0) { sy = -1; sdy = (oy - my) * ddy; } else { sy = 1; sdy = (my + 1 - oy) * ddy; }
+    for (let k = 0; k < 64; k++) {
+      if (sdx < sdy) { sdx += ddx; mx += sx; side = 0; } else { sdy += ddy; my += sy; side = 1; }
+      if (wall(mx, my)) break;
+    }
+    const d = side === 0 ? sdx - ddx : sdy - ddy;
+    let wx = side === 0 ? oy + d * rdy : ox + d * rdx;
+    return { d, side, wx: wx - Math.floor(wx) };
+  }
+  const snap = () => { px = Math.floor(px) + 0.5; py = Math.floor(py) + 0.5; a = Math.round(a / (Math.PI / 2)) * (Math.PI / 2); };
+  const norm = v => { while (v > Math.PI) v -= TAU; while (v < -Math.PI) v += TAU; return v; };
+  interact(cv, { down() { if (target === null) { snap(); target = a + Math.PI; } return false; } });
+  return {
+    resize() {},
+    step() {
+      if (target !== null) {
+        const diff = norm(target - a), s = Math.sign(diff) * Math.min(Math.abs(diff), 0.05);
+        a += s;
+        if (Math.abs(diff) < 0.01) { a = target; target = null; }
+        return;
+      }
+      const ahead = cast(px, py, a).d;
+      const cell = (py | 0) * MW + (px | 0);
+      const fx = px - Math.floor(px), fy = py - Math.floor(py);
+      const centered = Math.abs(fx - 0.5) < 0.015 && Math.abs(fy - 0.5) < 0.015;
+      if (ahead < 0.52) {
+        snap();
+        const l = cast(px, py, a - Math.PI / 2).d, r = cast(px, py, a + Math.PI / 2).d;
+        if (Math.max(l, r) > 1) target = a + (r > l ? 1 : -1) * (Math.PI / 2) * (Math.abs(r - l) < 0.5 && Math.random() < 0.5 ? -1 : 1);
+        else target = a + Math.PI;
+        return;
+      }
+      if (centered && cell !== lastCell) {
+        lastCell = cell;
+        if (Math.random() < 0.4) {
+          const s = Math.random() < 0.5 ? 1 : -1;
+          if (cast(px, py, a + s * Math.PI / 2).d > 1.2) { snap(); target = a + s * Math.PI / 2; return; }
+        }
+      }
+      px += Math.cos(a) * 0.024; py += Math.sin(a) * 0.024; phase += 0.18;
+    },
+    draw() {
+      c.fillStyle = '#0b0a0f'; c.fillRect(0, 0, RW, RH / 2);
+      const fl = c.createLinearGradient(0, RH / 2, 0, RH);
+      fl.addColorStop(0, '#0b0a0f'); fl.addColorStop(1, '#2a2236');
+      c.fillStyle = fl; c.fillRect(0, RH / 2, RW, RH / 2);
+      const bob = Math.sin(phase) * 1.2;
+      for (let x = 0; x < RW; x++) {
+        const off = (x / RW - 0.5) * FOV, h0 = cast(px, py, a + off);
+        const d = h0.d * Math.cos(off), h = Math.min(RH * 4, RH / Math.max(d, 0.05));
+        let s = Math.min(1, 1.5 / (1 + d * 0.5));
+        if (h0.wx < 0.06 || Math.abs(h0.wx - 0.5) < 0.03) s *= 0.55;
+        const base = h0.side ? [155, 123, 255] : [255, 179, 71];
+        c.fillStyle = `rgb(${lerp(11, base[0], s) | 0},${lerp(10, base[1], s) | 0},${lerp(15, base[2], s) | 0})`;
+        c.fillRect(x, (RH - h) / 2 + bob, 1, h);
+      }
+      c.fillStyle = 'rgba(236,230,220,.28)';
+      for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (MAP[y][x] === '1') c.fillRect(4 + x * 2, 4 + y * 2, 2, 2);
+      c.fillStyle = '#5ff0c0'; c.fillRect(4 + px * 2 - 1, 4 + py * 2 - 1, 2, 2);
+    }
+  };
+})());
+
+/* ---------- 3d. LAB: wave function collapse, 16 corridor tiles ---------- */
+addSim($('#wfc'), (() => {
+  const cv = $('#wfc');
+  const C = 16, R = 10, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+  let c, W, H, poss, fixed, age, hold = 0;
+  const pc = m => { let n = 0; while (m) { n += m & 1; m >>= 1; } return n; };
+  const weight = m => { const n = pc(m); if (n === 0) return 4; if (n === 1) return 0.5; if (n === 2) return (m === 5 || m === 10) ? 2.2 : 1.6; if (n === 3) return 0.6; return 0.25; };
+  function reset() {
+    poss = new Int32Array(C * R).fill(0xffff); fixed = new Int16Array(C * R).fill(-1); age = new Int16Array(C * R);
+    for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
+      let p = 0;
+      for (let m = 0; m < 16; m++) {
+        if (y === 0 && m & 1) continue; if (x === C - 1 && m & 2) continue;
+        if (y === R - 1 && m & 4) continue; if (x === 0 && m & 8) continue;
+        p |= 1 << m;
+      }
+      poss[y * C + x] = p;
+    }
+  }
+  function propagate(start) {
+    const st = [start];
+    while (st.length) {
+      const i = st.pop(), x = i % C, y = (i / C) | 0, P = poss[i];
+      for (let d = 0; d < 4; d++) {
+        const nx = x + DX[d], ny = y + DY[d];
+        if (nx < 0 || ny < 0 || nx >= C || ny >= R) continue;
+        const j = ny * C + nx;
+        let canO = false, canC = false;
+        for (let m = 0; m < 16; m++) if (P >> m & 1) { if (m >> d & 1) canO = true; else canC = true; }
+        const od = (d + 2) % 4, Q = poss[j];
+        let np = 0;
+        for (let m = 0; m < 16; m++) if (Q >> m & 1) { const o = m >> od & 1; if ((o && canO) || (!o && canC)) np |= 1 << m; }
+        if (np !== Q) { poss[j] = np; st.push(j); }
+      }
+    }
+  }
+  function collapseOne() {
+    let best = -1, be = 99;
+    for (let i = 0; i < poss.length; i++) {
+      if (fixed[i] >= 0) continue;
+      const e = pc(poss[i]) + Math.random() * 0.5;
+      if (e < be) { be = e; best = i; }
+    }
+    if (best < 0) return false;
+    const P = poss[best]; let tot = 0;
+    for (let m = 0; m < 16; m++) if (P >> m & 1) tot += weight(m);
+    let r = Math.random() * tot, pick = 0;
+    for (let m = 0; m < 16; m++) if (P >> m & 1) { r -= weight(m); if (r <= 0) { pick = m; break; } pick = m; }
+    poss[best] = 1 << pick; fixed[best] = pick; age[best] = 1;
+    propagate(best);
+    for (let i = 0; i < poss.length; i++) if (fixed[i] < 0 && pc(poss[i]) === 1) { fixed[i] = Math.log2(poss[i]); age[i] = 1; }
+    return true;
+  }
+  reset();
+  return {
+    resize() { ({ c, W, H } = vec(cv)); },
+    step(f) {
+      for (let i = 0; i < age.length; i++) if (age[i] > 0 && age[i] < 60) age[i]++;
+      if (hold > 0) { if (--hold === 0) reset(); return; }
+      if (f % 3) return;
+      if (!collapseOne()) hold = 150;
+    },
+    draw() {
+      c.clearRect(0, 0, W, H);
+      const s = Math.min(W / C, H / R), ox = (W - s * C) / 2, oy = (H - s * R) / 2, cw = s * 0.34;
+      for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
+        const i = y * C + x, cx = ox + x * s + s / 2, cy = oy + y * s + s / 2, m = fixed[i];
+        if (m < 0) {
+          const e = pc(poss[i]) / 16;
+          c.fillStyle = 'rgba(143,137,153,.35)';
+          const r = 1 + e * s * 0.12; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+          continue;
+        }
+        if (m === 0) continue;
+        const n = pc(m), fresh = age[i] < 14;
+        c.fillStyle = fresh ? '#5ff0c0' : n === 1 ? '#ffb347' : '#9b7bff';
+        for (let d = 0; d < 4; d++) if (m >> d & 1) {
+          if (d === 0) c.fillRect(cx - cw / 2, cy - s / 2, cw, s / 2);
+          if (d === 1) c.fillRect(cx, cy - cw / 2, s / 2 + 0.5, cw);
+          if (d === 2) c.fillRect(cx - cw / 2, cy, cw, s / 2 + 0.5);
+          if (d === 3) c.fillRect(cx - s / 2, cy - cw / 2, s / 2, cw);
+        }
+        const room = n >= 3 ? s * 0.72 : n === 1 ? s * 0.5 : cw;
+        c.fillRect(cx - room / 2, cy - room / 2, room, room);
+      }
+    }
+  };
+})());
+
+/* ---------- 3e. LAB: flat shaded torus, painter's algorithm ---------- */
+addSim($('#torus'), (() => {
+  const cv = $('#torus');
+  const SU = 24, SV = 12, RR = 1, rr2 = 0.42;
+  const V = [], F = [];
+  for (let i = 0; i < SU; i++) for (let j = 0; j < SV; j++) {
+    const u = i / SU * TAU, v = j / SV * TAU;
+    V.push([(RR + rr2 * Math.cos(v)) * Math.cos(u), (RR + rr2 * Math.cos(v)) * Math.sin(u), rr2 * Math.sin(v)]);
+  }
+  for (let i = 0; i < SU; i++) for (let j = 0; j < SV; j++) {
+    const i1 = (i + 1) % SU, j1 = (j + 1) % SV;
+    F.push([i * SV + j, i1 * SV + j, i1 * SV + j1, i * SV + j1]);
+  }
+  const T = V.map(() => [0, 0, 0]), P = V.map(() => [0, 0]);
+  let c, W, H, ry = 0, vy = 0.012, t = 0, lx = null;
+  const L = (() => { const l = [-0.5, -0.7, -0.6], n = Math.hypot(...l); return l.map(v => v / n); })();
+  const c0 = [36, 26, 66], c1 = [255, 95, 143], c2 = [255, 218, 160];
+  interact(cv, {
+    down(x) { lx = x; return true; },
+    move(x) { vy += (x - lx) * 0.0009; lx = x; },
+    up() { lx = null; }
+  });
+  return {
+    resize() { ({ c, W, H } = vec(cv)); },
+    step() { t += 1 / 60; ry += vy; vy += (0.012 - vy) * 0.02; },
+    draw() {
+      c.clearRect(0, 0, W, H);
+      const rx = 1.05 + Math.sin(t * 0.5) * 0.35, cx = Math.cos(rx), sx = Math.sin(rx), cyy = Math.cos(ry), syy = Math.sin(ry);
+      const f = Math.min(W, H) * 1.35;
+      for (let k = 0; k < V.length; k++) {
+        const [x, y, z] = V[k];
+        const y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+        const x2 = x * cyy + z1 * syy, z2 = -x * syy + z1 * cyy;
+        T[k][0] = x2; T[k][1] = y1; T[k][2] = z2;
+        const zc = z2 + 3.4;
+        P[k][0] = W / 2 + x2 * f / zc; P[k][1] = H / 2 + y1 * f / zc;
+      }
+      const vis = [];
+      for (const q of F) {
+        const a = T[q[0]], b = T[q[1]], d = T[q[3]], e = T[q[2]];
+        const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+        const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+        const mx = (a[0] + e[0]) / 2, my = (a[1] + e[1]) / 2, mz = (a[2] + e[2]) / 2;
+        if (n[0] * -mx + n[1] * -my + n[2] * (-3.4 - mz) <= 0) continue;
+        const nl = Math.hypot(n[0], n[1], n[2]) || 1;
+        let br = Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nl);
+        br = 0.12 + 0.88 * br;
+        vis.push([mz, q, br]);
+      }
+      vis.sort((p, q) => q[0] - p[0]);
+      c.lineWidth = 0.8; c.lineJoin = 'round';
+      for (const [, q, br] of vis) {
+        let col;
+        if (br < 0.55) { const k = br / 0.55; col = c0.map((v, i) => lerp(v, c1[i], k) | 0); }
+        else { const k = (br - 0.55) / 0.45; col = c1.map((v, i) => lerp(v, c2[i], k) | 0); }
+        const s = `rgb(${col[0]},${col[1]},${col[2]})`;
+        c.fillStyle = s; c.strokeStyle = s;
+        c.beginPath();
+        c.moveTo(P[q[0]][0], P[q[0]][1]); c.lineTo(P[q[1]][0], P[q[1]][1]);
+        c.lineTo(P[q[2]][0], P[q[2]][1]); c.lineTo(P[q[3]][0], P[q[3]][1]);
+        c.closePath(); c.fill(); c.stroke();
+      }
+    }
+  };
+})());
+
+/* ---------- 4. PROJECTS: game of life background you feed ---------- */
+(() => {
+  const sec = $('#projects'), cv = $('#lifebg');
+  const CS = 12;
+  let c, W, H, gw, gh, a, b, dirty = true;
+  const sim = {
+    resize() {
+      ({ c, W, H } = vec(cv));
+      gw = Math.ceil(W / CS); gh = Math.ceil(H / CS);
+      a = new Uint8Array(gw * gh); b = new Uint8Array(gw * gh);
+      for (let i = 0; i < a.length; i++) a[i] = Math.random() < 0.14 ? 1 : 0;
+      dirty = true;
+    },
+    step(f) {
+      if (f % 9) return;
+      const pop = lifeStep(a, b, gw, gh);
+      [a, b] = [b, a]; dirty = true;
+      if (pop < gw * gh * 0.015) for (let i = 0; i < a.length; i++) if (Math.random() < 0.06) a[i] = 1;
+    },
+    draw() {
+      if (!dirty) return; dirty = false;
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = 'rgba(155,123,255,.17)';
+      for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) if (a[y * gw + x]) c.fillRect(x * CS + 1, y * CS + 1, CS - 2, CS - 2);
+    }
+  };
+  sec.addEventListener('pointermove', e => {
+    const r = sec.getBoundingClientRect();
+    const gx = Math.floor((e.clientX - r.left) / CS), gy = Math.floor((e.clientY - r.top) / CS);
+    [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]].forEach(([x, y]) => {
+      const X = gx + x - 1, Y = gy + y - 1;
+      if (X >= 0 && Y >= 0 && X < gw && Y < gh) a[Y * gw + X] = 1;
+    });
+    dirty = true;
+  });
+  sims.push(Object.assign(sim, { el: sec, visible: false })); sim.resize(); io.observe(sec);
+})();
+
+/* ---------- 5. CLIENT WORK: elementary automaton scrolling up ---------- */
+(() => {
+  const sec = $('#clients'), cv = $('#rulebg'), ctx = cv.getContext('2d'), ruleEl = $('#rule');
+  const CS = 6, RULES = [30, 90, 110, 150, 45, 73];
+  let W, H, row, nrow, rowImg, rows = 0, ri = 0;
+  function advance() {
+    const rule = RULES[ri];
+    for (let x = 0; x < W; x++) {
+      const l = row[(x - 1 + W) % W], m = row[x], r = row[(x + 1) % W];
+      nrow[x] = (rule >> ((l << 2) | (m << 1) | r)) & 1;
+    }
+    [row, nrow] = [nrow, row];
+    ctx.globalCompositeOperation = 'copy';
+    ctx.drawImage(cv, 0, -1);
+    ctx.globalCompositeOperation = 'source-over';
+    const d = rowImg.data;
+    for (let x = 0; x < W; x++) {
+      const o = x * 4;
+      if (row[x]) { d[o] = 255; d[o + 1] = 95; d[o + 2] = 143; d[o + 3] = 70; } else d[o + 3] = 0;
+    }
+    ctx.putImageData(rowImg, 0, H - 1);
+    if (++rows % 320 === 0) {
+      ri = (ri + 1) % RULES.length; ruleEl.textContent = RULES[ri];
+      if (Math.random() < 0.5) for (let x = 0; x < W; x++) row[x] = Math.random() < 0.5 ? 1 : 0;
+    }
+  }
+  const sim = {
+    resize() {
+      const r = sec.getBoundingClientRect();
+      W = Math.ceil(r.width / CS); H = Math.ceil(r.height / CS);
+      cv.width = W; cv.height = H;
+      row = new Uint8Array(W); nrow = new Uint8Array(W);
+      for (let x = 0; x < W; x++) row[x] = Math.random() < 0.5 ? 1 : 0;
+      rowImg = ctx.createImageData(W, 1);
+      for (let i = 0; i < H; i++) advance();
+    },
+    step(f) { if (f % 4 === 0) advance(); },
+    draw() {}
+  };
+  sims.push(Object.assign(sim, { el: sec, visible: false })); sim.resize(); io.observe(sec);
+})();
+
+/* ---------- 6. CONTACT: verlet ragdoll ---------- */
+addSim($('#doll'), (() => {
+  const cv = $('#doll');
+  let c, W, H, pts, sticks, drag = null, idle = 0;
+  const POSE = [[0, -150], [0, -128], [0, -72], [-22, -104], [-30, -76], [22, -104], [30, -76], [-12, -38], [-16, 0], [12, -38], [16, 0]];
+  const BONES = [[0, 1], [1, 2], [1, 3], [3, 4], [1, 5], [5, 6], [2, 7], [7, 8], [2, 9], [9, 10], [0, 2]];
+  const RAD = [13, 3, 3, 3, 4, 3, 4, 3, 4, 3, 4];
+  function build() {
+    const bx = W * 0.72, gy = H - 8;
+    pts = POSE.map(([x, y], i) => ({ x: bx + x, y: gy + y, px: bx + x, py: gy + y, r: RAD[i] }));
+    sticks = BONES.map(([i, j]) => [i, j, Math.hypot(POSE[i][0] - POSE[j][0], POSE[i][1] - POSE[j][1])]);
+    kick(0.5);
+  }
+  function kick(k = 1) {
+    const vx = (Math.random() - 0.5) * 10 * k, vy = (10 + Math.random() * 8) * k;
+    pts.forEach((p, i) => { const spin = (i === 0 ? -5 : i === 8 || i === 10 ? 5 : 0) * k; p.px = p.x - vx - spin; p.py = p.y + vy; });
+  }
+  const nearest = (x, y) => {
+    let best = null, bd = 44 * 44;
+    for (const p of pts) { const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; } }
+    return best;
+  };
+  interact(cv, {
+    hit: (x, y) => !!nearest(x, y),
+    down(x, y) { const p = nearest(x, y); if (!p) return false; drag = { p, x, y }; cv.style.cursor = 'grabbing'; return true; },
+    move(x, y) { drag.x = x; drag.y = y; },
+    up() { drag = null; idle = 0; cv.style.cursor = ''; }
+  });
+  return {
+    resize() { ({ c, W, H } = vec(cv)); build(); },
+    step() {
+      if (!drag && ++idle > 330) { idle = 0; kick(); }
+      for (const p of pts) {
+        const vx = (p.x - p.px) * 0.995, vy = (p.y - p.py) * 0.995;
+        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 0.5;
+      }
+      for (let it = 0; it < 8; it++) {
+        if (drag) { drag.p.x = drag.x; drag.p.y = drag.y; }
+        for (const [i, j, len] of sticks) {
+          const a = pts[i], b = pts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-4, df = (d - len) / d * 0.5;
+          a.x += dx * df; a.y += dy * df; b.x -= dx * df; b.y -= dy * df;
+        }
+        for (const p of pts) {
+          if (p.y > H - p.r) { p.y = H - p.r; const vx = p.x - p.px; p.px = p.x - vx * 0.82; const vy = p.y - p.py; if (vy > 0) p.py = p.y + vy * 0.35; }
+          if (p.y < p.r) { p.y = p.r; }
+          if (p.x < p.r) { p.x = p.r; p.px = p.x + (p.x - p.px) * 0.5; }
+          if (p.x > W - p.r) { p.x = W - p.r; p.px = p.x + (p.x - p.px) * 0.5; }
+        }
+      }
+    },
+    draw() {
+      c.clearRect(0, 0, W, H);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = '#ece6dc'; c.lineWidth = 7;
+      c.beginPath();
+      for (let k = 0; k < sticks.length - 1; k++) { const [i, j] = sticks[k]; c.moveTo(pts[i].x, pts[i].y); c.lineTo(pts[j].x, pts[j].y); }
+      c.stroke();
+      c.fillStyle = '#ffb347';
+      c.beginPath(); c.arc(pts[0].x, pts[0].y, 13, 0, TAU); c.fill();
+    }
+  };
+})());
+
+/* fonts arrive: redraw the name walls and remeasure tags */
+const fontsReady = document.fonts && document.fonts.load
+  ? Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"'), document.fonts.load('600 16px "Bricolage Grotesque"'), document.fonts.load('400 10px "JetBrains Mono"')])
+  : Promise.resolve();
+Promise.race([fontsReady, new Promise(r => setTimeout(r, 2500))]).then(() => { sand.raster(); ropes.resize(); });
+
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

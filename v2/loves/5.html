@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things I love / 5 Stickers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.board{position:relative;margin-top:44px;max-width:900px;user-select:none;-webkit-user-select:none}
+.st{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;background:var(--bg3);cursor:pointer;will-change:transform}
+.st img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cap{margin-top:30px;min-height:64px}
+.cap b{display:block;font-weight:800;font-size:clamp(30px,8vw,60px);line-height:1;letter-spacing:-.035em}
+.cap i{display:block;margin-top:10px;font:400 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.legend{display:flex;gap:18px;margin-top:22px;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="before"></div>
+<section>
+  <div class="wrap sec">
+    <p class="kick"><b>01</b> Things I love</p>
+    <h2 class="h2">Things I love</h2>
+    <p class="lede">Tap a sticker.</p>
+    <div class="board" id="board"></div>
+    <div class="cap" id="cap"><b></b><i></i></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+<div class="after wrap"><div><p class="kick"><b>02</b> Lab</p><h2 class="h2">Lab</h2></div></div>
+
+<script src="common.js"></script>
+<script>
+const board = document.getElementById('board'), cap = document.getElementById('cap');
+document.getElementById('legend').innerHTML = LOVES.map(g => `<span style="color:${g.color}">${g.label}</span>`).join('');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// interleave the groups so colors mix across the board
+const items = [];
+for (let i = 0; i < 5; i++) LOVES.forEach(g => items.push({ ...g.items[i], color: g.color }));
+const S = items.map((it, i) => {
+  const el = document.createElement('div'); el.className = 'st';
+  el.innerHTML = `<img src="${it.src}" alt="" draggable="false">`;
+  board.appendChild(el);
+  return { el, it, i, rot: (rnd() - .5) * 18, jx: (rnd() - .5) * .3, jy: (rnd() - .5) * .25, k: .05 + rnd() * .07,
+           y: 0, vy: 0, lift: 0, vl: 0, r: 0, vr: 0 };
+});
+let W, cw, ch, sel = null;
+function layout() {
+  W = board.clientWidth;
+  const cols = W < 600 ? 5 : 8, rows = Math.ceil(S.length / cols);
+  cw = W / cols; const w = cw * 1.12; ch = w * 1.5;
+  const rowH = ch * .72;
+  board.style.height = (rowH * (rows - 1) + ch + 10) + 'px';
+  S.forEach(s => {
+    const c = s.i % cols, r = Math.floor(s.i / cols);
+    s.bx = c * cw + (cw - w) / 2 + s.jx * cw + (r % 2 ? cw * .18 : -cw * .06);
+    s.bx = Math.max(-6, Math.min(W - w + 6, s.bx));
+    s.by = r * rowH + s.jy * ch * .4 + 5;
+    s.el.style.width = w + 'px'; s.el.style.height = ch + 'px';
+  });
+}
+function choose(s) {
+  if (sel === s) s = null;
+  sel = s;
+  cap.querySelector('b').textContent = s ? s.it.n : '';
+  cap.querySelector('b').style.color = s ? s.it.color : '';
+  cap.querySelector('i').textContent = s ? s.it.t : '';
+  S.forEach(o => o.vr += o === s ? 0 : (rnd() - .5) * 6);
+}
+board.addEventListener('pointerdown', e => { const s = S.find(o => o.el === e.target); if (s) choose(s); });
+if (matchMedia('(hover:hover)').matches) board.addEventListener('pointerover', e => { const s = S.find(o => o.el === e.target); if (s && s !== sel) choose(s); });
+layout(); addEventListener('resize', layout);
+choose(S[3]);
+
+let lastY = scrollY, sv = 0;
+(function loop() {
+  const d = scrollY - lastY; lastY = scrollY;
+  sv += (d - sv) * .3;
+  for (const s of S) {
+    // each sticker lags behind the scroll on its own spring
+    s.vy += (-sv * 1.6 - s.y) * s.k; s.vy *= .78; s.y += s.vy;
+    const t = s === sel ? 1 : 0;
+    s.vl += (t - s.lift) * .16; s.vl *= .7; s.lift += s.vl;
+    s.vr += (s.rot * (1 - s.lift) - s.r) * .12; s.vr *= .78; s.r += s.vr;
+    s.el.style.zIndex = s === sel ? 50 : s.i;
+    s.el.style.transform = `translate3d(${s.bx.toFixed(1)}px,${(s.by + s.y - s.lift * 14).toFixed(1)}px,0) rotate(${s.r.toFixed(2)}deg) scale(${(1 + s.lift * .28).toFixed(3)})`;
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

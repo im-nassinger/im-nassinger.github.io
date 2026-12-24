@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Nassinger, Front-end Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a0c;
+  --bg2:#111013;
+  --bg3:#17151a;
+  --ink:#ece6dc;
+  --mute:#8f8a84;
+  --dim:#5d5954;
+  --amber:#d9a66b;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter Tight", system-ui, sans-serif;
+  --pad:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* grain */
+body::after{
+  content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}
+  60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}
+}
+/* vignette */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:400}
+
+/* nav */
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+nav .mark{font-family:var(--serif);font-size:20px;letter-spacing:.02em}
+nav ul{list-style:none;display:flex;gap:22px}
+nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:color .4s}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:120px 0 64px}
+.hero .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.g1{width:120vw;height:70vw;max-width:1100px;max-height:640px;left:-30vw;top:-10%;
+  background:radial-gradient(closest-side,rgba(217,166,107,.28),transparent);animation:drift 22s ease-in-out infinite alternate}
+.g2{width:90vw;height:90vw;max-width:800px;max-height:800px;right:-35vw;bottom:-25%;
+  background:radial-gradient(closest-side,rgba(92,110,150,.26),transparent);animation:drift 28s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6%,4%) scale(1.12)}}
+.hero .wrap{position:relative;width:100%}
+.hero .eyebrow{margin-bottom:28px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(68px,19vw,212px);line-height:.86;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero h1 em{font-style:italic;color:var(--amber);opacity:.92}
+.hero .meta{margin-top:44px;display:grid;gap:28px}
+.hero p{max-width:30ch;font-size:18px;color:#cfc8bd}
+.stack{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+/* sections */
+section{position:relative}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,9vw,76px);line-height:1;letter-spacing:-.01em}
+.head .eyebrow{flex:none}
+
+.work{background:var(--bg2);padding:96px 0 40px}
+.case{padding:0 0 72px}
+.case + .case{padding-top:24px}
+.frame{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--bg3);padding:7%;
+  display:grid;grid-template-columns:22% 1fr;grid-template-rows:12% 1fr 1fr;gap:5%}
+.frame i{display:block;border-radius:4px;background:var(--c1);opacity:.85}
+.frame i:nth-child(1){grid-column:1/3;background:var(--c3);opacity:.5}
+.frame i:nth-child(2){grid-row:2/4;background:var(--c3);opacity:.35}
+.frame i:nth-child(3){background:linear-gradient(120deg,var(--c1),var(--c2))}
+.frame i:nth-child(4){background:var(--c2);opacity:.55}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 30% 20%,rgba(255,255,255,.07),transparent 60%),linear-gradient(to top,rgba(11,10,12,.55),transparent 50%)}
+.case:nth-child(2) .frame{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 18%}
+.case:nth-child(2) .frame i:nth-child(1){grid-column:1/2;grid-row:1/3;opacity:.8;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.case:nth-child(2) .frame i:nth-child(2){grid-row:auto}
+.case:nth-child(2) .frame i:nth-child(4){grid-column:1/3}
+.case:nth-child(3) .frame{grid-template-columns:1fr;grid-template-rows:14% 1fr 1fr 1fr}
+.case:nth-child(3) .frame i:nth-child(1){grid-column:auto}
+.case:nth-child(3) .frame i:nth-child(2){grid-row:auto;opacity:.6}
+.case:nth-child(4) .frame{grid-template-columns:1fr 34%;grid-template-rows:16% 1fr 30%}
+.case:nth-child(4) .frame i:nth-child(2){grid-row:2/3;grid-column:1/2;background:linear-gradient(140deg,var(--c1),var(--c2));opacity:.75}
+.case:nth-child(4) .frame i:nth-child(3){grid-row:2/4;grid-column:2/3}
+.case:nth-child(4) .frame i:nth-child(4){grid-column:1/2}
+
+.c-a{--c1:#8a5a3b;--c2:#c99364;--c3:#3a2a22}
+.c-b{--c1:#3e5068;--c2:#7f93ad;--c3:#222a36}
+.c-c{--c1:#4b5a46;--c2:#97a585;--c3:#262c25}
+.c-d{--c1:#6b3c45;--c2:#b98078;--c3:#33222a}
+
+.info{margin-top:28px;display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:14px}
+.num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--amber)}
+.tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:6px 10px 5px;border-radius:999px;background:rgba(236,230,220,.07);color:var(--mute)}
+.info h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,6.5vw,46px);line-height:1.05}
+.info p{color:#bcb5aa;max-width:46ch}
+.info .kind{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+/* projects */
+.projects{background:var(--bg);padding:104px 0 96px}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;padding:26px 20px;margin:0 calc(var(--pad) * -1 + 4px);border-radius:6px;transition:background .5s}
+.list li:nth-child(odd){background:var(--bg2)}
+.list li:hover{background:var(--bg3)}
+.list .name{font-family:var(--serif);font-size:clamp(28px,6vw,40px);line-height:1.1}
+.list .tech{grid-column:1/2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.list .links{grid-row:1/3;grid-column:2;display:flex;gap:18px;align-self:center}
+.list .links a{font-size:13px;color:var(--ink);opacity:.75;text-decoration:underline;text-decoration-color:rgba(236,230,220,.25);text-underline-offset:5px;transition:opacity .3s,text-decoration-color .3s}
+.list .links a:hover{opacity:1;text-decoration-color:var(--amber)}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--bg3);padding:120px 0 56px}
+.contact .glow{position:absolute;width:110vw;height:60vw;max-width:1000px;max-height:520px;left:50%;bottom:-30%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(217,166,107,.18),transparent);filter:blur(60px);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,14vw,140px);line-height:.9;letter-spacing:-.02em;margin:22px 0 48px}
+.contact h2 em{color:var(--amber)}
+.cl{display:grid;gap:10px}
+.cl a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 20px;border-radius:6px;background:rgba(236,230,220,.04);transition:background .5s}
+.cl a:hover{background:rgba(236,230,220,.08)}
+.cl .k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.cl .v{font-family:var(--serif);font-size:clamp(22px,5vw,32px)}
+footer{margin-top:88px;display:flex;justify-content:space-between;font-size:12px;color:var(--dim);letter-spacing:.08em}
+
+/* reveals */
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s ease}
+.js .rv.in{opacity:1;transform:none;filter:none}
+.js .hero .rv{transition-duration:2s}
+.js .hero .d1{transition-delay:.15s}.js .hero .d2{transition-delay:.45s}.js .hero .d3{transition-delay:.9s}.js .hero .d4{transition-delay:1.2s}
+
+@media (min-width:820px){
+  :root{--pad:48px}
+  .hero{padding-bottom:96px}
+  .hero .meta{grid-template-columns:1fr auto;align-items:end}
+  .hero p{font-size:20px}
+  .case{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center;padding-bottom:96px}
+  .case:nth-child(even) .frame{order:2}
+  .info{margin-top:0}
+  .list li{grid-template-columns:1.2fr 1fr auto;padding:30px 28px;margin:0 -28px}
+  .list .tech{grid-column:2;grid-row:1}
+  .list .links{grid-column:3;grid-row:1}
+  .cl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){nav ul{gap:16px}nav li:first-child{display:none}}
+@media (prefers-reduced-motion:reduce){
+  body::after,.g1,.g2{animation:none}
+  .js .rv{opacity:1;transform:none;filter:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">G. Nassinger</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="wrap">
+    <p class="eyebrow rv d1">Front-end developer</p>
+    <h1><span class="rv d2">Gabriel</span><span class="rv d3"><em>Nassinger</em></span></h1>
+    <div class="meta rv d4">
+      <p>I build internal tools and web apps for companies.</p>
+      <div class="stack"><span>React</span><span>TypeScript</span><span>Node</span><span>Deno</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">01</span><h2>Client work</h2></div>
+
+      <article class="case">
+        <div class="frame c-a rv"><i></i><i></i><i></i><i></i></div>
+        <div class="info rv">
+          <div class="row"><span class="num">i.</span><span class="tag">Private</span></div>
+          <p class="kind">Crane and hoist company</p>
+          <h3>Internal app for clients</h3>
+          <p>Clients, job sites, reports and unit locations in one internal application.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="frame c-b rv"><i></i><i></i><i></i><i></i></div>
+        <div class="info rv">
+          <div class="row"><span class="num">ii.</span><span class="tag">Private</span></div>
+          <p class="kind">Elevator company</p>
+          <h3>Reports and client management</h3>
+          <p>An application for managing reports and clients.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="frame c-c rv"><i></i><i></i><i></i><i></i></div>
+        <div class="info rv">
+          <div class="row"><span class="num">iii.</span><span class="tag">Private</span></div>
+          <p class="kind">Hardware company</p>
+          <h3>Device and firmware management</h3>
+          <p>Management of devices, hardware versions and firmware versions.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="frame c-d rv"><i></i><i></i><i></i><i></i></div>
+        <div class="info rv">
+          <div class="row"><span class="num">iv.</span><span class="tag">Private</span></div>
+          <p class="kind">Draft beer dispenser rentals</p>
+          <h3>Client management website</h3>
+          <p>Front end of a client management website.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">02</span><h2>Personal projects</h2></div>
+      <ul class="list">
+        <li class="rv"><span class="name">svg2hw</span><span class="tech">React, TypeScript</span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></li>
+        <li class="rv"><span class="name">2d-raycaster</span><span class="tech">TypeScript</span><span class="links"><a href="#">Demo</a><a href="#">Code</a></span></li>
+        <li class="rv"><span class="name">editable-console</span><span class="tech">TypeScript, Deno</span><span class="links"><a href="#">Code</a></span></li>
+        <li class="rv"><span class="name">pix-client</span><span class="tech">TypeScript, Node</span><span class="links"><a href="#">Code</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="glow"></div>
+    <div class="wrap">
+      <p class="eyebrow rv">03 Contact</p>
+      <h2 class="rv">Get in <em>touch</em></h2>
+      <div class="cl rv">
+        <a href="mailto:"><span class="k">Email</span><span class="v">Send an email</span></a>
+        <a href="https://github.com/im-nassinger"><span class="k">GitHub</span><span class="v">im-nassinger</span></a>
+      </div>
+      <footer><span>Gabriel Nassinger</span><span>2026</span></footer>
+    </div>
+  </section>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
