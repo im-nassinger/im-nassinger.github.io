@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <!-- Some Android phones give the page twice the screen's width (the user's: screen 393, page 785, so everything at half size,
      with no zoom setting in their Chrome). Then the layout is set to the screen's width and scaled up to fill it, so the page
-     looks and lays out like on any phone (docs/bugs.md, "Page looks tiny on a phone"). -->
+     looks and lays out like on any phone (docs/bugs.md, "Page looks tiny on a phone"). That Chrome also doubles the width
+     asked for in the viewport tag, so the width is measured after each try and corrected until the layout is the screen's. -->
 <script>
 (() => {
   if (!matchMedia('(pointer: coarse)').matches) return;
@@ -15,11 +16,31 @@
   const screenWidth = () => (matchMedia('(orientation: landscape)').matches ? longSide : shortSide);
   const scale = innerWidth / screenWidth();
   if (scale < 1.15) return;
+  const root = document.documentElement;
   const viewport = document.querySelector('meta[name=viewport]');
-  const fit = () => viewport.setAttribute('content', `width=${screenWidth()}, initial-scale=${scale}, minimum-scale=${scale}, viewport-fit=cover`);
-  fit();
-  addEventListener('orientationchange', () => setTimeout(fit, 100));
-  document.documentElement.dataset.viewportScale = scale.toFixed(3);
+  // the width to ask for per css px of layout wanted, learned from each try (1 where Chrome takes the width as given)
+  let widthPerPixel = 1;
+  const steps = [];
+  const apply = () => {
+    const width = (screenWidth() * widthPerPixel).toFixed(2);
+    viewport.setAttribute('content', `width=${width}, initial-scale=${scale}, minimum-scale=${scale}, viewport-fit=cover`);
+  };
+  const correct = tries => {
+    const target = screenWidth();
+    const got = root.clientWidth;
+    steps.push(`${(target * widthPerPixel).toFixed(0)}>${got}`);
+    root.dataset.viewportScale = `${scale.toFixed(3)} ${steps.join(' ')}`;
+    if (Math.abs(got - target) <= 2 || tries === 0) return;
+    widthPerPixel *= target / got;
+    tryWidth(tries - 1);
+  };
+  // measured two frames after the tag changes, once Chrome has laid the page out again
+  const tryWidth = tries => {
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(() => correct(tries)));
+  };
+  tryWidth(4);
+  addEventListener('orientationchange', () => setTimeout(() => tryWidth(4), 150));
 })();
 </script>
 <!-- browsers use the first theme-color; Discord's link preview stripe takes the last one: near white, since Discord draws pure white as its default grey -->
@@ -51,6 +72,6 @@
   <link rel="stylesheet" crossorigin href="./assets/index-CsRcwKTr.css">
 </head>
 <body>
-<div id="root"></div>
+<div id="root"></div>
 </body>
 </html>
