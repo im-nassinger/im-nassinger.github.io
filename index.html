@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <!-- minimum-scale=1: phone Chrome must never zoom the page out to fit something wide (a phone once showed it at half size); zooming in still works -->
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<!-- Some Android phones give the page twice the screen's width (the user's: screen 393, page 785, so everything at half size,
+     with no zoom setting in their Chrome). Then the layout is set to the screen's width and scaled up to fill it, so the page
+     looks and lays out like on any phone (docs/bugs.md, "Page looks tiny on a phone"). -->
+<script>
+(() => {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const shortSide = Math.min(screen.width, screen.height);
+  const longSide = Math.max(screen.width, screen.height);
+  const screenWidth = () => (matchMedia('(orientation: landscape)').matches ? longSide : shortSide);
+  const scale = innerWidth / screenWidth();
+  if (scale < 1.15) return;
+  const viewport = document.querySelector('meta[name=viewport]');
+  const fit = () => viewport.setAttribute('content', `width=${screenWidth()}, initial-scale=${scale}, minimum-scale=${scale}, viewport-fit=cover`);
+  fit();
+  addEventListener('orientationchange', () => setTimeout(fit, 100));
+  document.documentElement.dataset.viewportScale = scale.toFixed(3);
+})();
+</script>
 <!-- browsers use the first theme-color; Discord's link preview stripe takes the last one: near white, since Discord draws pure white as its default grey -->
 <meta name="theme-color" content="#0c0a0f">
 <meta name="theme-color" content="#fefefe">
@@ -29,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <!-- the visitor's accent, applied before the first paint (src/site/accent.ts keeps it after) -->
 <script>const accent = localStorage.getItem('accent'); if (accent) document.documentElement.style.setProperty('--accent', accent);</script>
-  <script type="module" crossorigin src="./assets/index-DW6WLr0k.js"></script>
+  <script type="module" crossorigin src="./assets/index-dgVW0UYK.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CsRcwKTr.css">
 </head>
 <body>
